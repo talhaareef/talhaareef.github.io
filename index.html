@@ -446,7 +446,8 @@ nav.open .menu i:first-child{top:20px;transform:rotate(45deg)}nav.open .menu i:l
 .kpis b i{font-style:normal;color:var(--mute);font-weight:600}
 .kpis div{min-width:0}
 @media(max-width:600px){.kpis{gap:8px}.kpis div{padding:13px 14px}.kpis b{font-size:23px;white-space:normal}.kpis .long{grid-column:span 2}.kpis:has(.long)>div:last-child:not(.long){grid-column:span 2}.kpis .long b{font-size:23px}.kpis span{font-size:12.5px}.infl b{font-size:22px}.stats b{font-size:28px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}.rot .rw b{transform:none}.marq .tr{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.aur i,.hero:before,.arc:before,.badge svg,.hero h1.name .big>i{animation:none!important}.marq .tr{animation-duration:120s}.js .rv,.js .lg.rv{transform:none!important}.js .rv{transition:opacity .8s ease!important}.rot .rw b,.rot .rw b.out{transform:none!important;transition:opacity .5s!important}.fx{animation-name:fadein!important}}
+@keyframes fadein{from{opacity:0}}
 </style>
 </head>
 <body>
@@ -817,7 +818,7 @@ const prepCount=el=>{if(el.dataset.v)return;const raw=el.textContent.trim();cons
 const runCount=el=>{const c=el._c;if(!c||el._done)return;el._done=1;const t0=performance.now(),D=1700;const f=t=>{const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,4);el.textContent=p<1?c.pre+fmt(c.to*e,c.dec,c.comma)+c.suf:el.dataset.v;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 const NUMS='.stats b,.cl-count b,.kpis b,.infl b,.fol .num,.rl .cap b,.igc .f .num,.pg.sum b,.igc.sum b';
 // reveal on scroll
-const io='IntersectionObserver' in window&&!RM?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');io.unobserve(el);setTimeout(()=>{el.classList.remove('rv','in');el.style.transitionDelay=''},1000+(parseInt(el.style.transitionDelay)||0));el.querySelectorAll&&[...el.querySelectorAll('[data-v]')].forEach(runCount);if(el.dataset.v)runCount(el)}),{rootMargin:'0px 0px -8% 0px',threshold:.08}):null;
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');io.unobserve(el);setTimeout(()=>{el.classList.remove('rv','in');el.style.transitionDelay=''},1000+(parseInt(el.style.transitionDelay)||0));el.querySelectorAll&&[...el.querySelectorAll('[data-v]')].forEach(runCount);if(el.dataset.v)runCount(el)}),{rootMargin:'0px 0px -8% 0px',threshold:.08}):null;
 const REV='.head,.cl-wrap,.lg,.about>div,.svc .pill,.job,.case .meta,.case .deck,.evc,.dcard,.reel>*,.pg,.igc,.rl,.infl,.sub2,.strip,.tabs,.gal img,.q,.cgrid a,.contact h2,.contact .lead,.dfil';
 window.__rv=list=>{list.forEach(el=>{if(!io){el.classList.add('in');return}const sib=el.parentElement?[...el.parentElement.children].filter(x=>x.matches(REV)):[el];const i=Math.max(0,sib.indexOf(el));el.style.transitionDelay=Math.min(i%8,7)*70+'ms';el.classList.add('rv');el.querySelectorAll(NUMS).forEach(prepCount);io.observe(el)})};
 if(io){
@@ -827,7 +828,7 @@ if(io){
 }
 // rotating words in hero
 const rw=[...document.querySelectorAll('#rw b')];
-if(rw.length&&!RM){let ri=0;setInterval(()=>{const a=rw[ri];a.classList.remove('on');a.classList.add('out');setTimeout(()=>a.classList.remove('out'),650);ri=(ri+1)%rw.length;rw[ri].classList.add('on')},2300)}
+if(rw.length){let ri=0;setInterval(()=>{const a=rw[ri];a.classList.remove('on');a.classList.add('out');setTimeout(()=>a.classList.remove('out'),650);ri=(ri+1)%rw.length;rw[ri].classList.add('on')},2300)}
 // hero spotlight + reel tilt (mouse only)
 if(FINE&&!RM){
  const hero=$('.hero'),rc=$('#reelcard');

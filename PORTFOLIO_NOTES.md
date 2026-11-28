@@ -107,7 +107,7 @@ Also in the page: deck viewer (`#dv`, full-screen, arrows/keys/swipe, thumbnails
 - **Motifs:** short gradient line under every section heading, rounded cards with thin borders, soft glows in the hero, light film grain, logo tiles on off-white `#f7f6f3`.
 - **Layout rules:** grids are chosen so rows end evenly (logos 6/row, events 4/row, decks 4/row, Facebook and Instagram 3/row, quotes 3/row). If you add items, keep counts that fill rows or adjust columns.
 - Must work at phone width (390px) with no sideways scroll; print styles exist for the PDF version.
-- **Motion (v2):** hero aurora blobs + grid + mouse spotlight, name reveal, rotating words, reel-card 3D tilt, logo marquee, scroll progress bar, active nav link, scroll-reveal on sections/cards (class `rv` added by JS, removed after it plays), count-up numbers (any `.stats b`, `.kpis b`, `.infl b`, `.cl-count b`, follower numbers). All of it switches off with reduced-motion and in print.
+- **Motion (v2):** hero aurora blobs + grid + mouse spotlight, name reveal, rotating words, reel-card 3D tilt, logo marquee, scroll progress bar, active nav link, scroll-reveal on sections/cards (class `rv` added by JS, removed after it plays), count-up numbers (any `.stats b`, `.kpis b`, `.infl b`, `.cl-count b`, follower numbers). With the phone's Reduce Motion setting on, count-ups, fades and the rotating words still run (fade only, no sliding); blobs, arc swing, badge spin and the name shine stop, and the marquee slows down. Everything is static in print.
 
 ---
 
