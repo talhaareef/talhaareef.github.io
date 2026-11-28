@@ -431,7 +431,6 @@ nav.open .menu i:first-child{top:20px;transform:rotate(45deg)}nav.open .menu i:l
 .svc h3{font-size:18px}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .tools span{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:600;background:var(--card)}
-.tools .new{border-color:rgba(255,90,54,.55);background:linear-gradient(100deg,rgba(255,122,61,.16),rgba(255,46,126,.16));color:#ffd0c2}
 /* creatives masonry */
 .gal.nat{display:block;columns:2;column-gap:16px}
 .gal.nat .gf{break-inside:avoid;margin:0 0 16px;position:relative}
@@ -446,6 +445,52 @@ nav.open .menu i:first-child{top:20px;transform:rotate(45deg)}nav.open .menu i:l
 .kpis b i{font-style:normal;color:var(--mute);font-weight:600}
 .kpis div{min-width:0}
 @media(max-width:600px){.kpis{gap:8px}.kpis div{padding:13px 14px}.kpis b{font-size:23px;white-space:normal}.kpis .long{grid-column:span 2}.kpis:has(.long)>div:last-child:not(.long){grid-column:span 2}.kpis .long b{font-size:23px}.kpis span{font-size:12.5px}.infl b{font-size:22px}.stats b{font-size:28px}}
+
+/* ===== buttons v4 ===== */
+.btn{position:relative;isolation:isolate;overflow:hidden;gap:10px;min-height:50px;padding:0 9px 0 20px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-weight:700;letter-spacing:-.005em;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s,background .35s}
+.btn:not(:has(.ic)){padding:0 24px}
+.btn .ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:15px;background:rgba(255,255,255,.1);transition:transform .4s cubic-bezier(.3,1.4,.5,1),background .35s,color .35s}
+.btn:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.34);background:rgba(255,255,255,.08);box-shadow:0 14px 34px -16px rgba(255,90,90,.55),inset 0 1px 0 rgba(255,255,255,.12)}
+.btn:hover .ic{transform:rotate(-45deg);background:#fff;color:#111}
+.btn[target=_blank]:hover .ic{transform:translate(2px,-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.fill{background:var(--grad);border-color:transparent;box-shadow:0 14px 34px -14px rgba(255,60,90,.75),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.12)}
+.btn.fill .ic{background:rgba(255,255,255,.22);color:#fff}
+.btn.fill:hover{box-shadow:0 20px 44px -14px rgba(255,60,90,.9),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn.fill:hover .ic{background:#fff;color:#ff3d6a}
+.btn.fill:before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .7s cubic-bezier(.2,.8,.2,1)}
+.btn.fill:hover:before{left:130%}
+.hero .btn:not(.fill){border-color:rgba(255,255,255,.2)}
+.hero .ctas{gap:10px}
+nav .hire{min-height:42px;padding:0 6px 0 18px}
+nav .hire .ic{width:30px;height:30px;font-size:14px}
+/* round arrows */
+.rb{display:grid;place-items:center;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font-size:18px;transition:transform .3s cubic-bezier(.3,1.4,.5,1),background .3s,border-color .3s,box-shadow .3s}
+.rb:hover{background:var(--grad);border-color:transparent;color:#fff;transform:scale(1.08);box-shadow:0 10px 26px -10px rgba(255,60,90,.8)}
+.rb:active{transform:scale(.95)}
+.dark .rb,.dv .rb{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+.dark .rb:hover,.dv .rb:hover{background:var(--grad);border-color:transparent}
+/* filter tabs */
+.dfil,.tabs{gap:6px;padding:5px;border-radius:999px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);width:max-content;max-width:100%}
+.dfil button,.tabs button{min-height:40px;padding:0 18px;border:0;background:none;color:#cfcbd8;font-weight:600;transition:background .3s,color .3s,box-shadow .3s}
+.dfil button:hover,.tabs button:hover{color:#fff;background:rgba(255,255,255,.07)}
+.dfil button.on,.tabs button.on{background:var(--grad);color:#fff;box-shadow:0 8px 22px -10px rgba(255,60,90,.8),inset 0 1px 0 rgba(255,255,255,.3)}
+/* small action buttons */
+.evc .open{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 8px 8px 14px;border-radius:999px;border:1px solid rgba(255,90,54,.35);background:rgba(255,90,54,.08);color:#ffb39e;font-size:13px;transition:background .3s,color .3s,border-color .3s}
+.evc .open span{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);transition:transform .35s}
+.evc .open:hover{text-decoration:none;background:var(--grad);border-color:transparent;color:#fff}
+.evc .open:hover span{transform:translateX(3px);background:rgba(255,255,255,.25)}
+.pg .go{margin:0 16px 16px;padding:8px 8px 8px 14px;border-radius:999px;background:rgba(24,119,242,.1);border:1px solid rgba(24,119,242,.35);transition:background .3s,border-color .3s}
+.pg .go:hover{background:#1877f2;border-color:#1877f2;color:#fff}
+.pg .go i{width:26px;height:26px;font-size:14px}
+.pg .go:hover i{background:#fff;color:#1877f2}
+.dv .x,.lb button{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px);transition:background .3s,transform .3s}
+.dv .x:hover,.lb button:hover{background:var(--grad);transform:rotate(90deg)}
+.cgrid a{transition:transform .3s,background .3s}
+.cgrid a:hover{transform:translateY(-3px);background:rgba(0,0,0,.24)}
+.tools span{transition:border-color .3s,background .3s,transform .3s}
+.tools span:hover{border-color:rgba(255,255,255,.3);background:#1d1d25;transform:translateY(-2px)}
+@media(max-width:600px){.btn{min-height:48px;padding-left:20px}.dfil,.tabs{width:auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.aur i,.hero:before,.arc:before,.badge svg,.hero h1.name .big>i{animation:none!important}.marq .tr{animation-duration:120s}.js .rv,.js .lg.rv{transform:none!important}.js .rv{transition:opacity .8s ease!important}.rot .rw b,.rot .rw b.out{transform:none!important;transition:opacity .5s!important}.fx{animation-name:fadein!important}}
 @keyframes fadein{from{opacity:0}}
 </style>
@@ -456,7 +501,7 @@ nav.open .menu i:first-child{top:20px;transform:rotate(45deg)}nav.open .menu i:l
   <div class="nbar">
     <a class="logo" href="#top" aria-label="Muhammad Talha, home"><span class="mono">MT</span><span class="lt">Talha</span></a>
     <div class="links" id="navlinks"><span class="ind" id="navind" aria-hidden="true"></span><a href="#clients">Clients</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Case studies</a><a href="#events">Events</a><a href="#decks">Decks</a><a href="#pages">Pages</a><a href="#gallery">Work</a><a href="#contact">Contact</a></div>
-    <a class="btn fill hire" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+    <a class="btn fill hire" href="#contact"><span class="bt">Let's talk</span><span class="ic" aria-hidden="true">↗</span></a>
     <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
   </div>
 </nav>
@@ -473,7 +518,7 @@ nav.open .menu i:first-child{top:20px;transform:rotate(45deg)}nav.open .menu i:l
         <h1 class="name"><span class="w"><i>Muhammad</i></span><br><span class="w big"><i>Talha</i></span></h1>
         <div class="rot fx fx2">I handle <span class="rw" id="rw"><b class="on">social media</b><b>Meta &amp; Google ads</b><b>creative direction</b><b>influencers &amp; PR</b><b>events &amp; launches</b><b>client accounts</b></span></div>
         <p class="sub fx fx3">I'm a Digital Marketing &amp; Brand Communications professional with 4+ years of experience managing brands, shaping digital strategies and delivering impactful campaigns. From client relationships and social media management to creative direction, paid advertising, influencer collaborations and integrated campaigns, I bring ideas, people and execution together to create meaningful brand experiences.</p>
-        <div class="ctas fx fx4"><a class="btn fill" href="#work">Explore My Work</a><a class="btn" href="Muhammad_Talha_CV.pdf" target="_blank" rel="noopener">View My CV</a><a class="btn" href="#contact">Let's Connect</a></div>
+        <div class="ctas fx fx4"><a class="btn fill" href="#work"><span class="bt">Explore My Work</span><span class="ic" aria-hidden="true">→</span></a><a class="btn" href="Muhammad_Talha_CV.pdf" target="_blank" rel="noopener"><span class="bt">View My CV</span><span class="ic" aria-hidden="true">↗</span></a><a class="btn" href="#contact"><span class="bt">Let's Connect</span><span class="ic" aria-hidden="true">→</span></a></div>
       </div>
       <div class="rcwrap fx fx3">
         <div class="reelcard" id="reelcard"><video autoplay muted loop playsinline poster="img/showreel-poster.jpg" aria-label="Selected work reel"><source src="showreel.mp4" type="video/mp4"></video><span>Selected work reel</span></div>
@@ -515,7 +560,7 @@ nav.open .menu i:first-child{top:20px;transform:rotate(45deg)}nav.open .menu i:l
         <div><dt>Tools</dt><dd>Meta Ads Manager, Google Ads, Meta Business Suite, Photoshop, Illustrator, Canva, CapCut</dd></div>
         <div><dt>Open to</dt><dd>Account management, social media and digital marketing roles, Karachi or remote</dd></div>
       </dl>
-      <div class="tools" aria-label="Toolkit"><span>Meta Ads Manager</span><span>Google Ads</span><span>Meta Business Suite</span><span>Photoshop</span><span>Illustrator</span><span>Canva</span><span class="new">CapCut · video editing</span></div>
+      <div class="tools" aria-label="Toolkit"><span>Meta Ads Manager</span><span>Google Ads</span><span>Meta Business Suite</span><span>Photoshop</span><span>Illustrator</span><span>Canva</span><span>CapCut</span></div>
     </div>
     <div class="svc">
       <div class="pill"><em>01</em><h3>Client &amp; Account Management</h3><p>Managing client relationships, understanding business needs, coordinating teams and ensuring seamless project delivery.</p></div>
@@ -748,7 +793,7 @@ const evs=[
  ['whd-2026','Community event','Ride for Every Heart 2026','World Heart Day 2026 cycling ride across Karachi, with screening camps and media coverage.'],
  ['health-asia','Exhibition','Health Asia 2025','Tabba Heart Institute\'s stall and presence at Health Asia and the Future Hospitals & Healthcare Conference.']
 ];
-$('#ev').innerHTML=evs.map(([im,ty,t,d,al,wide])=>{const a=al&&albums[al];return `<div class="evc${wide?' wide':''}"><div class="im${a?' album':''}"${a?` data-al="${al}" role="button" tabindex="0" aria-label="Open ${esc(t)} photo album"`:''}><img src="img/events/${im}.jpg" alt="${esc(t)}" loading="lazy">${a?`<span class="alb">${a.n} photos</span>`:''}</div><div class="tx"><div class="ty">${esc(ty)}</div><h3>${esc(t)}</h3><p>${esc(d)}</p>${a?`<button class="open" data-al="${al}">View album →</button>`:''}</div></div>`}).join('');
+$('#ev').innerHTML=evs.map(([im,ty,t,d,al,wide])=>{const a=al&&albums[al];return `<div class="evc${wide?' wide':''}"><div class="im${a?' album':''}"${a?` data-al="${al}" role="button" tabindex="0" aria-label="Open ${esc(t)} photo album"`:''}><img src="img/events/${im}.jpg" alt="${esc(t)}" loading="lazy">${a?`<span class="alb">${a.n} photos</span>`:''}</div><div class="tx"><div class="ty">${esc(ty)}</div><h3>${esc(t)}</h3><p>${esc(d)}</p>${a?`<button class="open" data-al="${al}">View album <span aria-hidden="true">→</span></button>`:''}</div></div>`}).join('');
 
 const decks=[
  {k:'whd',n:21,c:'Tabba Heart Institute',cat:'Healthcare',t:'World Heart Day 2025 creative campaign',d:'"Know your heart risk" key visuals rolled out on billboards, streetpoles, standees, social and merchandise.',cv:2},
