@@ -49,11 +49,12 @@ showreel.mp4               work reel (hero card + "Selected Work & Highlights")
 Muhammad_Talha_CV.pdf      2-page CV
 .nojekyll                  tells GitHub Pages to serve files as-is (keep it)
 img/
-  clients/   18  logo wall: transparent PNG, 600x300, logo centred      (e.g. tabba-heart.png)
-  logos/      9  round avatars for Facebook/Instagram cards, 432x432 PNG
+  clients/   21  logo wall: transparent PNG, 600x300, logo centred      (e.g. tabba-heart.png)
+  logos/     12  round avatars for Facebook/Instagram cards, 432x432 PNG
   fb/         9  Facebook page screenshots (name = same key as logos)
-  events/     6  event photos, 800x500 JPG (16:10)
-  reels/      4  Instagram reel screenshots, 420x757 JPG (status bar cropped)
+  events/    11  event photos, 800x500 JPG (16:10)
+  albums/<key>/  event photo albums: 01.jpg ... (864x1080, 4:5) + t01.jpg ... thumbs (160x200). Keys: trew, sea, openhouse, meetup, rec, battle
+  reels/      5  Instagram reel screenshots, 420x757 JPG (status bar cropped)
   lib/<key>/     deck library: cover.jpg (640x360) + g-1.jpg, g-2.jpg ... strips
   th/        22  Tabba Heart WHD 2025 case-study slides (s1.jpg, s2.jpg, ... selected numbers)
   ps/        26  PropertyShare case-study slides (s-01.jpg ... s-26.jpg)
@@ -73,17 +74,17 @@ GitHub web upload takes max 100 files per upload and 25 MB per file; pushing wit
 
 | # | Section (id) | Content source |
 |---|---|---|
-| 1 | Hero `#top` | HTML: name, two pills ("Account Manager at Switch Studios", "Open to new roles"), intro line, buttons, reel card, 4 stats (4+ yrs, 18+ brands, 37M+ Meta impressions, 5,253 leads at PKR 212) |
-| 2 | Brands `#clients` | JS array `clients` = [file key, brand name]; 18 logos, 6 per row; counts 18+ brands / 6 industries / 3 countries in HTML |
+| 1 | Hero `#top` | HTML: pills, name (letter reveal), rotating words line (`#rw`, edit the `<b>` items), intro, buttons, reel card with two floating chips, 4 stats (4+ yrs, 20+ brands, 37M+, 5,253), scrolling logo marquee (`#marq`, built from `clients`) |
+| 2 | Brands `#clients` | JS array `clients` = [file key, brand name]; 21 logos, 7 per row; counts 20+ brands / 6 industries / 3 countries in HTML |
 | 3 | What I do `#about` | HTML: bio, quick-facts list (`<dl class="facts">`), 6 service cards (`.svc`) |
 | 4 | Experience `#experience` | JS array `jobs` = {when, t (title), co (company), now (current), pts (bullets)} |
 | 5 | Case studies `#work` | JS array `cases` = {id, t, s (subtitle), d, chips, k (KPIs: [value, label, highlight]), slides (image paths)}; Tabba Heart WHD 2025 uses `thS` list of slide numbers |
-| 6 | Events & launches `#events` | JS array `evs` = [image key or 'logo:ahdrml', type, title, description] |
+| 6 | Events & launches `#events` | JS object `albums` = {key: {n, t, c}} and array `evs` = [image key, type, title, description, album key or '', wide (1 = spans 2 columns)]. Cards with an album open it in the viewer (portrait mode) |
 | 7 | Deck library `#decks` | JS array `decks` = {k (folder in img/lib), n (slides), c (client), cat (filter), t (title), d (description), cv (cover slide)}; filters built from `cat` |
 | 8 | Selected Work & Highlights `#reel` | HTML: video + paragraph |
-| 9 | Facebook pages `#pages` | JS array `fb` = [key, name, category, followers] |
-| 10 | Instagram `#instagram` | JS arrays `ig` = [key, handle ('' if unknown), name, followers ('' if unknown)] and `reels` = [image key, big number, caption]; creator stats row in HTML (`.infl`) |
-| 11 | More work `#gallery` | JS object `gal` = { tab name: {d: description, p: [image numbers or names in img/pf]} } |
+| 9 | Facebook pages `#pages` | JS array `fb` = [key, name, category, followers, page URL, 1 if no screenshot (shows logo instead)] + a gradient summary tile (230K+) |
+| 10 | Instagram `#instagram` | JS arrays `ig` = [key, handle, name, followers ('' if unknown)] (+ summary tile) and `reels` = [image key, big number, caption, Instagram URL or '']; creator stats row in HTML (`.infl`) |
+| 11 | More work `#gallery` | JS object `gal` = { tab name: {d: description, p: [image numbers or names in img/pf], nat: 1 to show images uncropped} } |
 | 12 | What people say | JS array `quotes` = [quote, name] |
 | 13 | Contact `#contact` | HTML: email, WhatsApp, LinkedIn, CV |
 
@@ -106,6 +107,7 @@ Also in the page: deck viewer (`#dv`, full-screen, arrows/keys/swipe, thumbnails
 - **Motifs:** short gradient line under every section heading, rounded cards with thin borders, soft glows in the hero, light film grain, logo tiles on off-white `#f7f6f3`.
 - **Layout rules:** grids are chosen so rows end evenly (logos 6/row, events 4/row, decks 4/row, Facebook and Instagram 3/row, quotes 3/row). If you add items, keep counts that fill rows or adjust columns.
 - Must work at phone width (390px) with no sideways scroll; print styles exist for the PDF version.
+- **Motion (v2):** hero aurora blobs + grid + mouse spotlight, name reveal, rotating words, reel-card 3D tilt, logo marquee, scroll progress bar, active nav link, scroll-reveal on sections/cards (class `rv` added by JS, removed after it plays), count-up numbers (any `.stats b`, `.kpis b`, `.infl b`, `.cl-count b`, follower numbers). All of it switches off with reduced-motion and in print.
 
 ---
 
@@ -115,7 +117,7 @@ Also in the page: deck viewer (`#dv`, full-screen, arrows/keys/swipe, thumbnails
 **Current role:** Account Manager, Switch Studios, March 2025 – present (joined as Associate Manager, Client Services & Social Media; promoted; month not stated).
 **Earlier:** BBPR (Oct 2024 – Mar 2025), Carpe Diem (Aug – Oct 2024), The Projotex Technologies part-time (May – Aug 2024), RGS Digitals (Feb 2022 – Jul 2024). BBA Marketing, Iqra University 2020–2025, CGPA 3.05.
 
-**Clients on the logo wall (18):** Tabba Heart Institute, Unilever, Arif Habib Limited, Arif Habib Dolmen REIT, AGP, CDC, HRSG, PropertyShare, Silk Gardens, The Palms at Silk Gardens, Silk Arena, IKMA Logistics, WorkFuel, ICS Logistics, Trew Insights, Pak Ghiza, MAJ Jewellers, Mahyra. (Usman Memorial Hospital appears on Facebook/Instagram but has no logo-wall tile.)
+**Clients on the logo wall (21):** Tabba Heart Institute, Tabba Pharmacy, Usman Memorial Hospital, Unilever, Arif Habib Limited, Arif Habib Dolmen REIT, AGP, CDC, HRSG, PropertyShare, Silk Gardens, The Palms at Silk Gardens, Silk Arena, IKMA Logistics, WorkFuel, ICS Logistics, Trew Insights, Pak Ghiza, MAJ Jewellers, Mahyra, Power Plus.
 
 **Key results**
 - The Palms at Silk Gardens launch (May–Oct 2026): 37.1M Meta impressions, 12.7M reach, 5,253 leads (12 Jun–31 Oct) at PKR 212 CPL, Meta CTR 0.53% → 1.12%, GDN lead-ads CTR 2.76%, 22 creators / 1.16M views / 11,742 likes, 5 PR placements in 7 days, 7 TV news channels.
@@ -124,12 +126,13 @@ Also in the page: deck viewer (`#dv`, full-screen, arrows/keys/swipe, thumbnails
 - Tabba Heart Pharmacy / Cardiac Surgery / EP campaigns (Jan–Apr 2026): 15M+ impressions, 8.3M+ people, +45% website visits, 48% over committed deliverables.
 - PropertyShare × Irfan Junejo reel: 1.1M views, 7,995 likes, 1,113 shares.
 
-**Events (8):** Trew Insights launch, Silk Arena launch, The Palms at Silk Gardens launch, Arif Habib Dolmen REIT open house, AHDRML sales awards, World Heart Day Cycle Ride 2025, Ride for Every Heart 2026, Health Asia 2025.
+**Events (11):** The Palms at Silk Gardens launch, Trew Insights launch (album 21), Sales Excellence Awards 2026 (PropertyShare/AHDRML, album 12), Naya Nazimabad Open House 2026 (album 7), Client meetup at The Palms (album 13), REC's meetup at Naya Nazimabad Gymkhana (album 8), Battle of the Best at Silk Arena (album 8), Silk Arena launch, World Heart Day Cycle Ride 2025, Ride for Every Heart 2026, Health Asia 2025.
 
-**Deck library (12):** WHD 2025 creative (21 slides), NCDR directions (31), WHD 2026 report (36), THI Pharmacy/Surgery/EP review (49), Annual report FY2025–26 (38), The Palms collateral (82), Naya Nazimabad strategy (22), HRSG social proposal (36), HRSG archetype & visuals (33), CDC presentation directions (24), The Editorial Lookbook, Vol. 01 – fashion photography deck designed by Talha (77), EBM Annual Conference 2026 (18).
+**Deck library (16):** Content calendars: AHDRML Nov 2026 (23), HRSG Nov 2026 (24), PropertyShare Oct 2026 (36), The Palms Oct 2026 (34). Plus WHD 2025 creative (21 slides), NCDR directions (31), WHD 2026 report (36), THI Pharmacy/Surgery/EP review (49), Annual report FY2025–26 (38), The Palms collateral (82), Naya Nazimabad strategy (22), HRSG social proposal (36), HRSG archetype & visuals (33), CDC presentation directions (24), The Editorial Lookbook, Vol. 01 – fashion photography deck designed by Talha (77), EBM Annual Conference 2026 (18).
 
-**Facebook pages (9) followers:** Tabba Heart 129K, Usman Memorial Hospital 42K, HRSG 26K, AHDRML 14K, Silk Gardens 11K, Silk Arena 10K, PropertyShare 987, Pak Ghiza 759, Mahyra 143.
-**Instagram (9):** @tabbaheartinstitute (9.7K), @usmanmemorialhospital, @hrsgonline, @arifhabibdolmenreit (3.6K), @thesilkgardensofficial, @propertyshareofficial, Silk Arena, Pak Ghiza, Mahyra.
+**Facebook pages (11) followers:** Tabba Heart 129K, Usman Memorial Hospital 42K, HRSG 26K, AHDRML 14K, Silk Gardens 11K, Silk Arena 10K, PropertyShare 987, Pak Ghiza 759, Mahyra 143, AGP (count unknown), Power Plus (count unknown). Every card links to the page.
+**Instagram (11):** @tabbaheartinstitute (9.7K), @usmanmemorialhospital, @hrsgonline, @arifhabibdolmenreit (3.6K), @thesilkgardensofficial, @propertyshareofficial, @thesilkarena, @agplimited, @powerpluspk, @pakghiza.official, @mahyra.official.
+**Reels (5, linked):** PropertyShare × Irfan Junejo DVC, PropertyShare × Irfan Junejo reel (1.1M, no link yet), Sana Faysal, Faysal Quraishi, Osamah Nasir.
 
 **Testimonials (6):** Fahad Malik, Jasiya (Game Storm Studios), Dawar Hasnain, Tooba (Client), Fatima (Client), Ali Ahmed.
 
@@ -139,11 +142,10 @@ Rule: never invent numbers, dates or claims. If something is unknown, leave it o
 
 ## 7. Still to do
 
-- Instagram handles for Silk Arena, Pak Ghiza, Mahyra (cards currently show name only, no link).
-- Photos for AHDRML open house and sales awards (cards currently show the AHDRML logo); confirm the sales awards were for AHDRML.
-- Optional: logos for Usman Memorial Hospital and Tabba Pharmacy (then the logo wall goes 20 = 4 rows of 5, or adjust).
-
----
+- Facebook screenshots for AGP and Power Plus (cards show the logo for now) and their follower counts.
+- Confirm Power Plus category (card says "Brand page") and that facebook.com/profile.php?id=61583614455025 is Mahyra.
+- Link for the PropertyShare × Irfan Junejo 1.1M reel.
+- Follower counts for the Instagram accounts that show "View profile".
 
 ## 8. Checklist for Claude after any change
 
