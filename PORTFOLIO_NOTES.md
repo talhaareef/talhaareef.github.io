@@ -54,7 +54,7 @@ img/
   fb/         9  Facebook page screenshots (name = same key as logos)
   events/    11  event photos, 800x500 JPG (16:10)
   albums/<key>/  event photo albums: 01.jpg ... (864x1080, 4:5) + t01.jpg ... thumbs (160x200). Keys: trew, sea, openhouse, meetup, rec, battle
-  reels/      5  Instagram reel screenshots, 420x757 JPG (status bar cropped)
+  reels/      4  Instagram reel screenshots, 420x757 JPG (status bar cropped)
   lib/<key>/     deck library: cover.jpg (640x360) + g-1.jpg, g-2.jpg ... strips
   th/        22  Tabba Heart WHD 2025 case-study slides (s1.jpg, s2.jpg, ... selected numbers)
   ps/        26  PropertyShare case-study slides (s-01.jpg ... s-26.jpg)
@@ -74,9 +74,9 @@ GitHub web upload takes max 100 files per upload and 25 MB per file; pushing wit
 
 | # | Section (id) | Content source |
 |---|---|---|
-| 1 | Hero `#top` | HTML: pills, name (letter reveal), rotating words line (`#rw`, edit the `<b>` items), intro, buttons, reel card with two floating chips, 4 stats (4+ yrs, 20+ brands, 37M+, 5,253), scrolling logo marquee (`#marq`, built from `clients`) |
+| 1 | Hero `#top` | HTML: kicker "Digital Marketing & Brand Communications", name ("Talha" in animated gradient, no dot), rotating words line (`#rw`), intro paragraph, buttons (Explore My Work / View My CV / Let's Connect), reel card + spinning circular-text badge (`.badge`), glowing arc behind the stats (`.arc`), 4 stats, logo marquee (`#marq`). No pills, no floating chips (removed on purpose) |
 | 2 | Brands `#clients` | JS array `clients` = [file key, brand name]; 21 logos, 7 per row; counts 20+ brands / 6 industries / 3 countries in HTML |
-| 3 | What I do `#about` | HTML: bio, quick-facts list (`<dl class="facts">`), 6 service cards (`.svc`) |
+| 3 | About `#about` | HTML: heading "I build brands. / I shape strategies. / I make things happen.", bio, quick-facts list (`<dl class="facts">`), toolkit chips (`.tools`, includes CapCut), 8 numbered service cards (`.svc`) |
 | 4 | Experience `#experience` | JS array `jobs` = {when, t (title), co (company), now (current), pts (bullets)} |
 | 5 | Case studies `#work` | JS array `cases` = {id, t, s (subtitle), d, chips, k (KPIs: [value, label, highlight]), slides (image paths)}; Tabba Heart WHD 2025 uses `thS` list of slide numbers |
 | 6 | Events & launches `#events` | JS object `albums` = {key: {n, t, c}} and array `evs` = [image key, type, title, description, album key or '', wide (1 = spans 2 columns)]. Cards with an album open it in the viewer (portrait mode) |
@@ -88,7 +88,7 @@ GitHub web upload takes max 100 files per upload and 25 MB per file; pushing wit
 | 12 | What people say | JS array `quotes` = [quote, name] |
 | 13 | Contact `#contact` | HTML: email, WhatsApp, LinkedIn, CV |
 
-Navigation links are in `<nav>` at the top of `<body>`; add one when adding a section.
+Navigation: floating glass pill header in `<nav>` (`.nbar`): MT monogram, links in `#navlinks` with a sliding highlight, "Let's talk" button, and a menu button that opens the links as a dropdown under 980px. Add a link there when adding a section.
 
 Also in the page: deck viewer (`#dv`, full-screen, arrows/keys/swipe, thumbnails) and image lightbox (`#lb`). No download buttons anywhere (removed on purpose).
 
@@ -130,9 +130,9 @@ Also in the page: deck viewer (`#dv`, full-screen, arrows/keys/swipe, thumbnails
 
 **Deck library (16):** Content calendars: AHDRML Nov 2026 (23), HRSG Nov 2026 (24), PropertyShare Oct 2026 (36), The Palms Oct 2026 (34). Plus WHD 2025 creative (21 slides), NCDR directions (31), WHD 2026 report (36), THI Pharmacy/Surgery/EP review (49), Annual report FY2025–26 (38), The Palms collateral (82), Naya Nazimabad strategy (22), HRSG social proposal (36), HRSG archetype & visuals (33), CDC presentation directions (24), The Editorial Lookbook, Vol. 01 – fashion photography deck designed by Talha (77), EBM Annual Conference 2026 (18).
 
-**Facebook pages (11) followers:** Tabba Heart 129K, Usman Memorial Hospital 42K, HRSG 26K, AHDRML 14K, Silk Gardens 11K, Silk Arena 10K, PropertyShare 987, Pak Ghiza 759, Mahyra 143, AGP (count unknown), Power Plus (count unknown). Every card links to the page.
+**Facebook pages (11) followers:** Tabba Heart 129K, Usman Memorial Hospital 42K, HRSG 26K, AHDRML 14K, Silk Gardens 11K, Silk Arena 10K, PropertyShare 987, Pak Ghiza 759, Mahyra 143, AGP 22K, Power Plus Pakistan 45K (household products). Summary tile: 300K+. Every card links to the page.
 **Instagram (11):** @tabbaheartinstitute (9.7K), @usmanmemorialhospital, @hrsgonline, @arifhabibdolmenreit (3.6K), @thesilkgardensofficial, @propertyshareofficial, @thesilkarena, @agplimited, @powerpluspk, @pakghiza.official, @mahyra.official.
-**Reels (5, linked):** PropertyShare × Irfan Junejo DVC, PropertyShare × Irfan Junejo reel (1.1M, no link yet), Sana Faysal, Faysal Quraishi, Osamah Nasir.
+**Reels (4, all linked):** PropertyShare × Irfan Junejo DVC (1.1M views, link /p/DcEEFRuI1Um/), Sana Faysal, Faysal Quraishi, Osamah Nasir. The Irfan Junejo key visual is in More work → Social creatives.
 
 **Testimonials (6):** Fahad Malik, Jasiya (Game Storm Studios), Dawar Hasnain, Tooba (Client), Fatima (Client), Ali Ahmed.
 
@@ -142,10 +142,9 @@ Rule: never invent numbers, dates or claims. If something is unknown, leave it o
 
 ## 7. Still to do
 
-- Facebook screenshots for AGP and Power Plus (cards show the logo for now) and their follower counts.
-- Confirm Power Plus category (card says "Brand page") and that facebook.com/profile.php?id=61583614455025 is Mahyra.
-- Link for the PropertyShare × Irfan Junejo 1.1M reel.
+- Confirm facebook.com/profile.php?id=61583614455025 is Mahyra.
 - Follower counts for the Instagram accounts that show "View profile".
+- "More work → Social creatives" tab holds brand feed grids in img/pf/*-grid.jpg; add new brands there.
 
 ## 8. Checklist for Claude after any change
 

@@ -113,7 +113,7 @@ nav .links a:hover{opacity:1;color:var(--or)}
 .evc h3{font-size:18px;margin:4px 0 6px}
 .evc p{margin:0;color:var(--mute);font-size:14px;line-height:1.5}
 /* reels */
-.reels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:22px}
+.reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
 .rl{background:#000;border-radius:24px;overflow:hidden;border:6px solid #1b1b1e;cursor:zoom-in;display:flex;flex-direction:column}
 .rl img{width:100%;aspect-ratio:420/757;object-fit:cover}
 .rl .cap{padding:12px 14px 14px;background:#1b1b1e;color:#fff}
@@ -374,34 +374,106 @@ nav .links a.on:after{content:"";position:absolute;left:0;right:0;bottom:-6px;he
 @media(max-width:1000px){.logos{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.evc.wide{grid-column:auto}.evc.wide .im{aspect-ratio:16/10;min-height:0}.ev{grid-template-columns:minmax(0,1fr)}}
 @media print{.js .rv{opacity:1!important;transform:none!important}.aur,.gridbg,.spot,.chip,.marq,.cue,.prog{display:none!important}.hero{min-height:0}}
+
+/* ===== v3: header, title, arc ===== */
+nav{inset:14px 0 auto;padding:0 max(3vw,12px);background:none!important;border:0!important;backdrop-filter:none!important;pointer-events:none}
+nav .nbar{pointer-events:auto;position:relative;flex:1;width:100%;max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:8px 8px 8px 10px;border-radius:999px;background:rgba(16,16,22,.55);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.09);box-shadow:0 10px 40px -18px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06);transition:background .35s,box-shadow .35s,padding .35s,max-width .35s}
+nav.solid .nbar{background:rgba(12,12,16,.82);box-shadow:0 18px 50px -20px rgba(0,0,0,.9),0 0 0 1px rgba(255,90,54,.12),inset 0 1px 0 rgba(255,255,255,.06)}
+nav .logo{display:flex;align-items:center;gap:10px;font:800 18px/1 'Plus Jakarta Sans',sans-serif;text-decoration:none;margin-right:auto}
+nav .mono{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:13.5px;letter-spacing:.02em;color:#fff;background:var(--grad);box-shadow:0 0 0 3px rgba(255,90,54,.18),0 6px 20px -6px rgba(255,46,126,.8);transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+nav .logo:hover .mono{transform:rotate(-12deg) scale(1.08)}
+nav .links{position:relative;gap:2px;font-size:14px;padding:4px;border-radius:999px;background:rgba(255,255,255,.035);overflow:visible}
+nav .links a{position:relative;z-index:1;padding:8px 13px;border-radius:999px;opacity:.78;transition:opacity .2s,color .2s}
+nav .links a:hover{opacity:1;color:#fff}
+nav .links a.on{opacity:1;color:#fff}
+nav .links a.on:after{display:none}
+nav .ind{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:linear-gradient(100deg,rgba(255,122,61,.28),rgba(255,46,126,.28));box-shadow:inset 0 0 0 1px rgba(255,120,120,.35);opacity:0;transition:transform .45s cubic-bezier(.3,1.2,.4,1),width .45s cubic-bezier(.3,1.2,.4,1),opacity .3s}
+nav .hire{min-height:40px;padding:0 18px;font-size:14px}
+nav .menu{display:none;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);cursor:pointer;position:relative}
+nav .menu i{position:absolute;left:12px;right:12px;height:2px;border-radius:2px;background:#fff;transition:transform .3s,top .3s}
+nav .menu i:first-child{top:16px}nav .menu i:last-child{top:24px}
+nav.open .menu i:first-child{top:20px;transform:rotate(45deg)}nav.open .menu i:last-child{top:20px;transform:rotate(-45deg)}
+@media(max-width:1100px){nav .links a{padding:8px 9px;font-size:13.5px}}
+@media(max-width:980px){nav .links{display:none}nav .menu{display:block}
+ nav.open .links{display:grid;position:absolute;left:0;right:0;top:calc(100% + 10px);padding:10px;border-radius:22px;background:#0e0e14;backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 60px -20px #000;animation:fadeup .35s cubic-bezier(.2,.8,.2,1)}
+ nav.open .links a{padding:13px 16px;font-size:16px;opacity:.9}
+ nav .ind{display:none}}
+@media(max-width:420px){nav .hire{padding:0 14px}}
+@media(max-width:350px){nav .lt{display:none}}
+/* title */
+.hero .in{padding-top:118px}
+.kick{color:#e4dfee}
+.hero h1.name{font-size:clamp(50px,7.4vw,112px);line-height:.92;letter-spacing:-.05em}
+.hero h1.name .w>i{background:linear-gradient(180deg,#fff 35%,#d9d3e6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1.name .big{font-size:1.32em;line-height:.9}
+.hero h1.name .big>i{background:linear-gradient(100deg,#ff7a3d 0%,#ff4d4d 22%,#ff2e7e 44%,#c3b2ff 62%,#ff7a3d 82%,#ff4d4d 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 40px rgba(255,60,100,.35));animation:up 1.1s .12s cubic-bezier(.2,.8,.2,1) both,shine 7s 1.2s linear infinite}
+@keyframes shine{to{background-position:-220% 0}}
+.hero .sub{max-width:60ch;font-size:clamp(16px,1.25vw,18px);line-height:1.7}
+/* arc */
+.arc{position:absolute;left:50%;bottom:calc(330px - 170vw);width:170vw;height:170vw;transform:translateX(-50%);pointer-events:none;border-radius:50%}
+.arc:before{content:"";position:absolute;inset:0;border-radius:50%;padding:2px;background:conic-gradient(from 270deg,transparent 0deg,#ff7a3d 40deg,#ff2e7e 90deg,#c3b2ff 140deg,transparent 180deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:drop-shadow(0 0 14px rgba(255,90,90,.9)) drop-shadow(0 0 40px rgba(255,46,126,.6));animation:arcspin 16s linear infinite}
+.arc i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,rgba(9,9,12,.0) 0%,rgba(9,9,12,.55) 85%,rgba(255,70,100,.18) 98%,transparent 100%);box-shadow:inset 0 40px 140px -50px rgba(255,90,70,.6)}
+@keyframes arcspin{0%{transform:rotate(-25deg)}50%{transform:rotate(25deg)}100%{transform:rotate(-25deg)}}
+.badge{position:absolute;z-index:3;left:-58px;bottom:-58px;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;text-decoration:none;color:#fff;background:rgba(14,14,20,.75);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 50px -20px rgba(0,0,0,.9)}
+.badge svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 18s linear infinite}
+.badge text{font:700 12.5px 'Plus Jakarta Sans',sans-serif;letter-spacing:.08em;fill:#e9e4f2}
+.badge span{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--grad);font-size:20px;font-weight:800;transition:transform .4s}
+.badge:hover span{transform:translateY(4px) scale(1.08)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){.badge{left:auto;right:10px;bottom:-46px;width:104px;height:104px}.badge span{width:38px;height:38px;font-size:16px}.arc{bottom:calc(150px - 200vw);width:200vw;height:200vw}}
+/* about */
+.bigh{font-size:clamp(36px,4.6vw,60px);line-height:1.02}
+.svc .pill{position:relative;overflow:hidden}
+.svc .pill em{display:block;font:800 13px/1 'Plus Jakarta Sans',sans-serif;font-style:normal;letter-spacing:.1em;color:var(--li);margin-bottom:12px}
+.svc .pill:before{content:"";position:absolute;inset:auto -40% -60% auto;width:160px;height:160px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,90,54,.22),transparent);opacity:0;transition:opacity .4s}
+.svc .pill:hover:before{opacity:1}
+.svc .pill p{font-size:14.5px;line-height:1.55}
+.svc h3{font-size:18px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tools span{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:600;background:var(--card)}
+.tools .new{border-color:rgba(255,90,54,.55);background:linear-gradient(100deg,rgba(255,122,61,.16),rgba(255,46,126,.16));color:#ffd0c2}
+/* creatives masonry */
+.gal.nat{display:block;columns:2;column-gap:16px}
+.gal.nat .gf{break-inside:avoid;margin:0 0 16px;position:relative}
+.gal.nat .gf img{border-radius:14px}
+.gal.nat figcaption{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);color:#fff;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px;pointer-events:none}
+@media(max-width:600px){.gal.nat{columns:1}}
+.reelcard span{left:auto;right:14px}
+@media print{.arc,.badge{display:none!important}nav .nbar{box-shadow:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}.rot .rw b{transform:none}.marq .tr{animation:none}}
 </style>
 </head>
 <body>
 <div class="prog" id="prog"></div>
-<nav id="nav"><a class="logo" href="#top">Talha<span class="or">.</span></a>
-  <div class="links"><a href="#clients">Clients</a><a href="#experience">Experience</a><a href="#work">Case studies</a><a href="#events">Events</a><a href="#decks">Decks</a><a href="#reel">Highlights</a><a href="#pages">Pages</a><a href="#instagram">Instagram</a><a href="#gallery">Work</a><a href="#contact">Contact</a></div>
-  <a class="btn fill" href="#contact" style="min-height:40px;padding:0 16px">Hire me</a>
+<nav id="nav">
+  <div class="nbar">
+    <a class="logo" href="#top" aria-label="Muhammad Talha, home"><span class="mono">MT</span><span class="lt">Talha</span></a>
+    <div class="links" id="navlinks"><span class="ind" id="navind" aria-hidden="true"></span><a href="#clients">Clients</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Case studies</a><a href="#events">Events</a><a href="#decks">Decks</a><a href="#pages">Pages</a><a href="#gallery">Work</a><a href="#contact">Contact</a></div>
+    <a class="btn fill hire" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+    <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+  </div>
 </nav>
 
 <header class="hero" id="top">
   <div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="gridbg" aria-hidden="true"></div>
   <div class="spot" aria-hidden="true"></div>
+  <div class="arc" aria-hidden="true"><i></i></div>
   <div class="in wrap">
     <div class="grid">
       <div>
-        <div class="pills fx fx1"><div class="role"><i></i>Account Manager at Switch Studios</div><div class="avail"><i></i>Open to new roles</div></div>
-        <div class="kick fx fx1">Portfolio · Karachi</div>
-        <h1><span class="w"><i>Muhammad</i></span><br><span class="w"><i>Talha</i></span><span class="dot">.</span></h1>
-        <div class="rot fx fx2">I handle <span class="rw" id="rw"><b class="on">social media</b><b>Meta &amp; Google ads</b><b>events &amp; launches</b><b>influencers &amp; PR</b><b>campaign decks</b><b>client accounts</b></span></div>
-        <p class="sub fx fx3">I run client accounts, social media, Meta and Google ads, events and campaign decks for some of Karachi's biggest healthcare, real estate and corporate brands.</p>
-        <div class="ctas fx fx4"><a class="btn fill" href="#work">See case studies</a><a class="btn" href="Muhammad_Talha_CV.pdf" target="_blank" rel="noopener">View CV</a><a class="btn" href="#contact">Get in touch</a></div>
+        <div class="kick fx fx1">Digital Marketing &amp; Brand Communications</div>
+        <h1 class="name"><span class="w"><i>Muhammad</i></span><br><span class="w big"><i>Talha</i></span></h1>
+        <div class="rot fx fx2">I handle <span class="rw" id="rw"><b class="on">social media</b><b>Meta &amp; Google ads</b><b>creative direction</b><b>influencers &amp; PR</b><b>events &amp; launches</b><b>client accounts</b></span></div>
+        <p class="sub fx fx3">I'm a Digital Marketing &amp; Brand Communications professional with 4+ years of experience managing brands, shaping digital strategies and delivering impactful campaigns. From client relationships and social media management to creative direction, paid advertising, influencer collaborations and integrated campaigns, I bring ideas, people and execution together to create meaningful brand experiences.</p>
+        <div class="ctas fx fx4"><a class="btn fill" href="#work">Explore My Work</a><a class="btn" href="Muhammad_Talha_CV.pdf" target="_blank" rel="noopener">View My CV</a><a class="btn" href="#contact">Let's Connect</a></div>
       </div>
       <div class="rcwrap fx fx3">
         <div class="reelcard" id="reelcard"><video autoplay muted loop playsinline poster="img/showreel-poster.jpg" aria-label="Selected work reel"><source src="showreel.mp4" type="video/mp4"></video><span>Selected work reel</span></div>
-        <div class="chip c1"><em>★</em><div><b>22 creators</b><span>1.16M views, The Palms launch</span></div></div>
-        <div class="chip c2"><em>▶</em><div><b>7 TV channels</b><span>covered The Palms launch</span></div></div>
+        <a class="badge" href="#work" aria-label="Explore my work">
+          <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text textLength="486" lengthAdjust="spacingAndGlyphs"><textPath href="#circ" textLength="486" lengthAdjust="spacingAndGlyphs">DIGITAL MARKETING • BRAND COMMUNICATIONS • </textPath></text></svg>
+          <span>↓</span>
+        </a>
       </div>
     </div>
     <div class="stats fx fx5">
@@ -426,24 +498,27 @@ nav .links a.on:after{content:"";position:absolute;left:0;right:0;bottom:-6px;he
 <section class="band" style="padding-top:0" id="about">
   <div class="wrap about">
     <div>
-      <h2>Account manager who<br><span class="or">does the work.</span></h2>
-      <p class="lead" style="margin-top:22px">I'm Talha, Account Manager at Switch Studios with 4+ years in social media, paid media and client servicing. I don't just pass briefs along: I plan the strategy, run the Meta and Google ads, write the calendars, build the decks, manage influencers, PR and events, and report the results back to the client.</p>
+      <h2 class="bigh">I build brands.<br>I shape strategies.<br><span class="or">I make things happen.</span></h2>
+      <p class="lead" style="margin-top:22px">I'm Talha, a Digital Marketing &amp; Brand Communications professional with 4+ years of experience turning marketing ideas into meaningful brand experiences. From managing corporate accounts and developing digital strategies to executing integrated campaigns, leading creative direction and driving audience engagement, I bring strategy, creativity and execution together to deliver work that makes an impact.</p>
       <dl class="facts">
         <div><dt>Current role</dt><dd>Account Manager, Switch Studios</dd></div>
         <div><dt>Experience</dt><dd>4+ years, agency side</dd></div>
         <div><dt>Industries</dt><dd>Healthcare, real estate, finance, FMCG, logistics, fashion</dd></div>
         <div><dt>Platforms</dt><dd>Instagram, Facebook, LinkedIn, YouTube, TikTok</dd></div>
-        <div><dt>Tools</dt><dd>Meta Ads Manager, Google Ads, Meta Business Suite, Photoshop, Illustrator, Canva</dd></div>
+        <div><dt>Tools</dt><dd>Meta Ads Manager, Google Ads, Meta Business Suite, Photoshop, Illustrator, Canva, CapCut</dd></div>
         <div><dt>Open to</dt><dd>Account management, social media and digital marketing roles, Karachi or remote</dd></div>
       </dl>
+      <div class="tools" aria-label="Toolkit"><span>Meta Ads Manager</span><span>Google Ads</span><span>Meta Business Suite</span><span>Photoshop</span><span>Illustrator</span><span>Canva</span><span class="new">CapCut · video editing</span></div>
     </div>
     <div class="svc">
-      <div class="pill"><h3>Account management</h3><p>Own the client relationship, scope, timelines and monthly reporting across 15+ brands.</p></div>
-      <div class="pill"><h3>Paid media</h3><p>Plan, run and optimise Meta and Google Display campaigns for leads, WhatsApp, calls and reach.</p></div>
-      <div class="pill"><h3>Social media</h3><p>Strategy and calendars for Instagram, Facebook, LinkedIn, YouTube and TikTok.</p></div>
-      <div class="pill"><h3>Influencers &amp; PR</h3><p>Creator outreach, PR placements and TV coverage, tracked creator by creator.</p></div>
-      <div class="pill"><h3>Events &amp; launches</h3><p>Brand launches, open houses, award nights and on-ground activations.</p></div>
-      <div class="pill"><h3>Decks &amp; reporting</h3><p>Strategy decks, pitch proposals, campaign directions and post-campaign reports.</p></div>
+      <div class="pill"><em>01</em><h3>Client &amp; Account Management</h3><p>Managing client relationships, understanding business needs, coordinating teams and ensuring seamless project delivery.</p></div>
+      <div class="pill"><em>02</em><h3>Digital Marketing Strategy</h3><p>Developing digital strategies aligned with brand objectives, audience insights and business goals.</p></div>
+      <div class="pill"><em>03</em><h3>Social Media Management</h3><p>Planning content strategies, monthly calendars and platform-specific communication across digital channels.</p></div>
+      <div class="pill"><em>04</em><h3>Campaigns &amp; Paid Media</h3><p>Planning and executing integrated campaigns, Meta Ads and audience-focused advertising initiatives.</p></div>
+      <div class="pill"><em>05</em><h3>Creative Direction &amp; Content</h3><p>Developing campaign concepts, creative briefs, brand messaging, copy and visual communication.</p></div>
+      <div class="pill"><em>06</em><h3>Influencer Marketing &amp; PR</h3><p>Managing influencer collaborations, creator outreach, brand partnerships and PR activities.</p></div>
+      <div class="pill"><em>07</em><h3>Events &amp; Brand Activations</h3><p>Supporting brand launches, promotional events, activations and integrated event communication.</p></div>
+      <div class="pill"><em>08</em><h3>Strategy Decks &amp; Reporting</h3><p>Building marketing proposals, campaign presentations, performance reports and actionable recommendations.</p></div>
     </div>
   </div>
 </section>
@@ -610,18 +685,17 @@ const fb=[
  ['silk-gardens','Silk Gardens','Real estate','11K','https://www.facebook.com/TheSilkGardens'],
  ['silk-arena','Silk Arena','Sports & leisure','10K','https://www.facebook.com/thesilkarena/'],
  ['propertyshare','PropertyShare','Property','987','https://www.facebook.com/propertyshareofficial/'],
- ['agp','AGP Limited','Pharmaceutical','','https://www.facebook.com/AGPPharmaceutical/',1],
- ['power-plus','Power Plus','Brand page','','https://www.facebook.com/PowerPlusPakistan/',1],
+ ['agp','AGP Limited','Pharmaceutical','22K','https://www.facebook.com/AGPPharmaceutical/'],
+ ['power-plus','Power Plus Pakistan','Household products','45K','https://www.facebook.com/PowerPlusPakistan/'],
  ['pak-ghiza','Pak Ghiza','Food ingredients','759','https://www.facebook.com/p/Pak-Ghiza-61585472883463/'],
  ['mahyra','Mahyra','Clothing brand','143','https://www.facebook.com/profile.php?id=61583614455025']
 ];
-$('#fb').innerHTML=fb.map(([k,n,c,f,u,ph])=>`<div class="pg"><div class="shot${ph?' ph':''}"><img src="${ph?'img/logos/'+k+'.png':'img/fb/'+k+'.jpg'}" alt="${esc(n)} Facebook page" loading="lazy"></div><a class="bd" href="${u}" target="_blank" rel="noopener"><img src="img/logos/${k}.png" alt=""><div><b>${esc(n)}</b><span>${esc(c)}</span></div>${f?`<div class="fol"><span class="num">${esc(f)}</span><small>followers</small></div>`:''}</a><a class="go" href="${u}" target="_blank" rel="noopener" aria-label="Open ${esc(n)} on Facebook">Visit page ↗<i>f</i></a></div>`).join('')+`<div class="pg sum"><b>230K+</b><span>followers across the Facebook pages above with public counts, managed day to day.</span></div>`;
+$('#fb').innerHTML=fb.map(([k,n,c,f,u,ph])=>`<div class="pg"><div class="shot${ph?' ph':''}"><img src="${ph?'img/logos/'+k+'.png':'img/fb/'+k+'.jpg'}" alt="${esc(n)} Facebook page" loading="lazy"></div><a class="bd" href="${u}" target="_blank" rel="noopener"><img src="img/logos/${k}.png" alt=""><div><b>${esc(n)}</b><span>${esc(c)}</span></div>${f?`<div class="fol"><span class="num">${esc(f)}</span><small>followers</small></div>`:''}</a><a class="go" href="${u}" target="_blank" rel="noopener" aria-label="Open ${esc(n)} on Facebook">Visit page ↗<i>f</i></a></div>`).join('')+`<div class="pg sum"><b>300K+</b><span>followers across the 11 Facebook pages above, managed day to day.</span></div>`;
 
 const ig=[['tabba-heart','tabbaheartinstitute','Tabba Heart Institute','9.7K'],['umh','usmanmemorialhospital','Usman Memorial Hospital',''],['hrsg','hrsgonline','HRSG',''],['ahdrml','arifhabibdolmenreit','Arif Habib Dolmen REIT','3.6K'],['silk-gardens','thesilkgardensofficial','Silk Gardens',''],['propertyshare','propertyshareofficial','PropertyShare',''],['silk-arena','thesilkarena','Silk Arena',''],['agp','agplimited','AGP Limited',''],['power-plus','powerpluspk','Power Plus',''],['pak-ghiza','pakghiza.official','Pak Ghiza',''],['mahyra','mahyra.official','Mahyra','']];
 $('#ig').innerHTML=ig.map(([k,h,n,f])=>`<a class="igc" href="https://www.instagram.com/${esc(h)}/" target="_blank" rel="noopener"><div style="display:flex;align-items:center;gap:12px"><img src="img/logos/${k}.png" alt=""><span class="arr">↗</span></div><div><b>${esc(n)}</b><br><span>@${esc(h)}</span></div><div class="f">${f?`<span class="num">${esc(f)}</span> <span style="font-weight:500;font-size:13px">followers</span>`:'<span style="font-weight:600;font-size:14px">View profile →</span>'}</div></a>`).join('')+`<a class="igc sum" href="#reels-h"><b>22</b><span>creators on The Palms launch, 1.16M video views. See the reels below ↓</span></a>`;
 const reels=[
- ['ps-irfan-dvc','DVC','PropertyShare × Irfan Junejo · "The new way to buy property"','https://www.instagram.com/p/DcEEFRuI1Um/'],
- ['ps-irfan','1.1M views','PropertyShare × Irfan Junejo · 7,995 likes · 1,113 shares',''],
+ ['ps-irfan','1.1M views','PropertyShare × Irfan Junejo DVC · 7,995 likes · 1,113 shares','https://www.instagram.com/p/DcEEFRuI1Um/'],
  ['palms-sana','3,757 likes','The Palms × Sana Faysal · 121 saves','https://www.instagram.com/reel/Da-fPIwqvUl/'],
  ['palms-faysal','1,624 likes','The Palms × Faysal Quraishi · 146 shares','https://www.instagram.com/reel/Da7ycUGKx4t/'],
  ['palms-osamah','114 shares','The Palms × Osamah Nasir, shot at Silk Arena','https://www.instagram.com/reel/DZhmLXgoxYo/']
@@ -629,7 +703,7 @@ const reels=[
 $('#reels').innerHTML=reels.map(([k,b,c,u])=>u?`<a class="rl" href="${u}" target="_blank" rel="noopener"><img src="img/reels/${k}.jpg" alt="${esc(c)}" loading="lazy"><span class="play" aria-hidden="true"></span><div class="cap"><b>${esc(b)}</b><span>${esc(c)}</span><small>Watch on Instagram ↗</small></div></a>`:`<div class="rl"><img src="img/reels/${k}.jpg" alt="${esc(c)}" loading="lazy"><div class="cap"><b>${esc(b)}</b><span>${esc(c)}</span></div></div>`).join('');
 
 const gal={
- 'Social creatives':{d:'Monthly feed creatives for The Palms at Silk Gardens and PropertyShare, planned in my content calendars. Tap to enlarge.',p:['palms-grid','ps-grid'],nat:1},
+ 'Social creatives':{d:'Feed creatives from the brands I manage: Tabba Heart, Arif Habib Dolmen REIT, HRSG, Silk Arena, Power Plus, The Palms and PropertyShare, plus the PropertyShare × Irfan Junejo key visual. Tap any grid to enlarge.',p:[['tabba-grid','Tabba Heart Institute'],['ahdrml-grid','Arif Habib Dolmen REIT'],['hrsg-grid','HRSG'],['silkarena-grid','Silk Arena'],['powerplus-grid','Power Plus'],['palms-grid','The Palms at Silk Gardens'],['ps-grid','PropertyShare'],['ps-irfan-kv','PropertyShare × Irfan Junejo, key visual']],nat:1},
  'Ads results':{d:'Ads I run myself. Silk Gardens on Meta (Aug–Nov 2026): 1,800+ form leads at about PKR 204 each, about 2,000 WhatsApp conversations at about PKR 120 each, 90 calls and 5.3M impressions across the ads shown. Plus earlier Meta and Google results.',p:['ads-sg1','ads-sg2',18,19,20,21]},
  'Influencer & PR':{d:'Influencer collaborations for Silk Arena, Tabba Heart World Heart Day, Fresh Street and food brands.',p:[26,27,28,29,30,31]},
  'Campaigns':{d:'Tabba Pharmacy launch, World Heart Day 2025 and PR deliverables.',p:[33,34,35]},
@@ -638,7 +712,7 @@ const gal={
 };
 const keys=Object.keys(gal);
 $('#tabs').innerHTML=keys.map((k,i)=>`<button role="tab" class="${i?'':'on'}" data-k="${esc(k)}">${esc(k)}</button>`).join('');
-const showGal=k=>{$('#gdesc').textContent=gal[k].d;$('#gal').classList.toggle('nat',!!gal[k].nat);$('#gal').style.setProperty('--gc',gal[k].p.length%3?2:3);$('#gal').innerHTML=gal[k].p.map(p=>`<img src="img/pf/${typeof p==='number'?'p'+p:p}.jpg" alt="${esc(k)} work sample" loading="lazy">`).join('');document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));window.__rv&&window.__rv(document.querySelectorAll('#gal img'))};
+const showGal=k=>{$('#gdesc').textContent=gal[k].d;$('#gal').classList.toggle('nat',!!gal[k].nat);$('#gal').style.setProperty('--gc',gal[k].p.length%3?2:3);$('#gal').innerHTML=gal[k].p.map(p=>Array.isArray(p)?`<figure class="gf"><img src="img/pf/${p[0]}.jpg" alt="${esc(p[1])} creatives" loading="lazy"><figcaption>${esc(p[1])}</figcaption></figure>`:`<img src="img/pf/${typeof p==='number'?'p'+p:p}.jpg" alt="${esc(k)} work sample" loading="lazy">`).join('');document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));window.__rv&&window.__rv(document.querySelectorAll('#gal img'))};
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>showGal(b.dataset.k));
 showGal(keys[0]);
 
@@ -722,6 +796,15 @@ const prog=$('#prog'),links=[...document.querySelectorAll('nav .links a')],secs=
 let tick=false;
 const onScroll=()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?scrollY/h:0})`;let cur=-1;secs.forEach((el,i)=>{if(el&&el.getBoundingClientRect().top<innerHeight*.35)cur=i});links.forEach((a,i)=>a.classList.toggle('on',i===cur))})};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
+// header: sliding indicator + mobile menu
+const nl=$('#navlinks'),ind=$('#navind'),navEl=$('#nav'),menu=$('#menu');
+const moveInd=a=>{if(!a){ind.style.opacity=0;return}ind.style.opacity=1;ind.style.width=a.offsetWidth+'px';ind.style.transform=`translateX(${a.offsetLeft}px)`};
+const curOn=()=>nl.querySelector('a.on');
+nl.addEventListener('mouseover',e=>{const a=e.target.closest('a');if(a)moveInd(a)});
+nl.addEventListener('mouseleave',()=>moveInd(curOn()));
+new MutationObserver(()=>{if(!nl.matches(':hover'))moveInd(curOn())}).observe(nl,{subtree:true,attributes:true,attributeFilter:['class']});
+menu.onclick=()=>{const o=navEl.classList.toggle('open');menu.setAttribute('aria-expanded',o)};
+nl.addEventListener('click',e=>{if(e.target.closest('a')){navEl.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
 // count-up numbers
 const fmt=(v,dec,comma)=>comma?v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec}):v.toFixed(dec);
 const prepCount=el=>{if(el.dataset.v)return;const raw=el.textContent.trim();const m=raw.match(/^([^\d]*?)(\d[\d,]*(?:\.\d+)?)(.*)$/);if(!m||/→/.test(raw))return;el.dataset.v=raw;const dec=(m[2].split('.')[1]||'').length;el._c={pre:m[1],suf:m[3],dec,comma:m[2].includes(','),to:parseFloat(m[2].replace(/,/g,''))};el.textContent=m[1]+fmt(0,dec,el._c.comma)+m[3]};
