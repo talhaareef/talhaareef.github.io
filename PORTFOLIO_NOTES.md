@@ -142,7 +142,6 @@ Rule: never invent numbers, dates or claims. If something is unknown, leave it o
 
 ## 7. Still to do
 
-- Confirm facebook.com/profile.php?id=61583614455025 is Mahyra.
 - Follower counts for the Instagram accounts that show "View profile".
 - "More work → Social creatives" tab holds brand feed grids in img/pf/*-grid.jpg; add new brands there.
 

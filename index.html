@@ -440,6 +440,12 @@ nav.open .menu i:first-child{top:20px;transform:rotate(45deg)}nav.open .menu i:l
 @media(max-width:600px){.gal.nat{columns:1}}
 .reelcard span{left:auto;right:14px}
 @media print{.arc,.badge{display:none!important}nav .nbar{box-shadow:none}}
+
+/* kpi fit on small screens */
+.kpis .long b{font-size:clamp(18px,1.65vw,22px)}
+.kpis b i{font-style:normal;color:var(--mute);font-weight:600}
+.kpis div{min-width:0}
+@media(max-width:600px){.kpis{gap:8px}.kpis div{padding:13px 14px}.kpis b{font-size:23px;white-space:normal}.kpis .long{grid-column:span 2}.kpis:has(.long)>div:last-child:not(.long){grid-column:span 2}.kpis .long b{font-size:23px}.kpis span{font-size:12.5px}.infl b{font-size:22px}.stats b{font-size:28px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}.rot .rw b{transform:none}.marq .tr{animation:none}}
 </style>
 </head>
@@ -660,7 +666,7 @@ const cases=[
 $('#cases').innerHTML=cases.map(c=>`<article class="case" id="case-${c.id}">
  <div class="meta"><h3 style="font-size:clamp(28px,3vw,38px)">${esc(c.t)}</h3><div class="or" style="font-weight:600;margin:6px 0 14px">${esc(c.s)}</div><p>${esc(c.d)}</p>
  <div class="chips">${c.chips.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
- <div class="kpis">${c.k.map(([v,l,h])=>`<div class="${h?'hl':''}"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div></div>
+ <div class="kpis">${c.k.map(([v,l,h])=>`<div class="${h?'hl':''}${v.length>9?' long':''}"><b>${v.includes('→')?v.split('→').map(x=>esc(x.trim())).join(' <i>→</i> '):esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div></div>
  <div class="deck"><div class="track" tabindex="0" aria-label="${esc(c.t)} slides">${c.slides.map((s,i)=>`<figure><img src="${s}" alt="${esc(c.t)} slide ${i+1}" loading="${i<2?'eager':'lazy'}"></figure>`).join('')}</div>
  <div class="dctl"><span class="n">1 / ${c.slides.length}</span><button class="rb prev" aria-label="Previous slide">←</button><button class="rb next" aria-label="Next slide">→</button></div>
  <div class="thumbs">${c.slides.map((s,i)=>`<button class="${i?'':'on'}" data-i="${i}" aria-label="Slide ${i+1}"><img src="${s}" alt="" loading="lazy"></button>`).join('')}</div></div>
