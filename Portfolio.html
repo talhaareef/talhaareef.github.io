@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Talha Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a premium dark personal site for a marketer who wants interview calls
+   IDEA a campaign media kit: showreel up top, client wall, case decks, page proof, results
+   PICTURE the Switch Studios showreel playing full-bleed behind the name
+   COLOUR ink-black ground in two depths, coral-to-magenta signature gradient, soft lilac for figures
+   TYPE Plus Jakarta Sans 800 for display, 400-600 for text
+   LAYOUT laptop: full-bleed hero, then alternating bands; phone: everything stacks, carousels swipe */
+:root{color-scheme:dark;--bg:#0c0c10;--ink:#f5f3ef;--mute:#a19fab;--line:#25252d;--card:#16161c;--or:#ff5a36;--or2:#ff2e7e;--li:#c3b2ff;--grad:linear-gradient(100deg,#ff7a3d 0%,#ff4d4d 45%,#ff2e7e 100%);--dk:#111116;--dkink:#f5f3ef}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;line-height:1.02;letter-spacing:-.035em;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,56px)}
+h3{font-size:22px;font-weight:800}
+p{margin:0 0 14px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.dark{background:var(--dk);color:var(--dkink);border-block:1px solid #1d1d24}
+.or{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:62ch}
+.head h2:after{content:"";display:block;width:56px;height:4px;border-radius:4px;background:var(--grad);margin-top:18px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:36px}
+.head p{margin:0;max-width:52ch;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1.5px solid currentColor;font-weight:600;text-decoration:none;background:none;color:inherit;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 10px 30px -10px rgba(255,60,90,.6)}
+.btn{transition:transform .2s,box-shadow .2s,border-color .2s}
+.btn:not(.fill):hover{border-color:var(--or)}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);color:#fff;transition:background .3s}
+nav.solid{background:rgba(12,12,16,.72);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,.06)}
+nav .logo{font:800 20px/1 'Plus Jakarta Sans',sans-serif;text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:22px;font-size:14px;overflow-x:auto}
+nav .links a{text-decoration:none;opacity:.85;white-space:nowrap}
+nav .links a:hover{opacity:1;color:var(--or)}
+/* hero */
+.hero{position:relative;color:#fff;background:#0b0b0c;overflow:hidden}
+.hero{background:#09090c}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(600px 480px at 8% 0%,rgba(255,90,54,.30),transparent 70%),radial-gradient(560px 420px at 95% 30%,rgba(255,46,126,.20),transparent 70%),radial-gradient(500px 380px at 60% 110%,rgba(122,44,255,.18),transparent 70%);pointer-events:none}
+.hero .in{position:relative;z-index:1;padding:118px max(5vw,16px) clamp(32px,5vw,60px)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.role{display:inline-flex;align-items:center;gap:10px;background:rgba(255,90,54,.12);border:1px solid rgba(255,90,54,.45);color:#ffb39e;font-weight:600;padding:7px 14px;border-radius:999px;font-size:14px;margin-bottom:24px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}.pills .role{margin:0}
+.avail{display:inline-flex;align-items:center;gap:8px;background:rgba(46,213,115,.12);border:1px solid rgba(46,213,115,.45);color:#8ff0b5;font-weight:600;padding:7px 14px;border-radius:999px;font-size:14px}
+.avail i{width:8px;height:8px;border-radius:50%;background:#2ed573;box-shadow:0 0 10px #2ed573}
+.role i{width:8px;height:8px;border-radius:50%;background:var(--or);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.hero h1{font-size:clamp(48px,7.2vw,104px);line-height:.98;letter-spacing:-.045em}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:clamp(17px,1.5vw,20px);max-width:44ch;margin:22px 0 30px;color:#c9c9cf;line-height:1.6}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn:not(.fill){border-color:rgba(255,255,255,.35)}
+.reelcard{position:relative;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 40px 80px -30px rgba(255,46,126,.45);aspect-ratio:16/10;transform:rotate(1.2deg)}
+.reelcard video{width:100%;height:100%;object-fit:cover;display:block}
+.reelcard span{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);border-radius:18px;overflow:hidden;margin-top:clamp(36px,5vw,60px)}
+.stats div{background:rgba(20,20,26,.85);padding:20px 22px 18px}
+.stats b{display:block;font:800 clamp(28px,3vw,40px)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;white-space:nowrap;background:linear-gradient(180deg,#fff,#c9c4d6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{font-size:13.5px;color:#a6a6ad;display:block;margin-top:6px}
+@media(max-width:900px){.hero .grid{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* logos */
+.cl-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+.cl-wrap .head{display:block;margin:0}
+.cl-wrap .head p{margin-top:16px}
+.cl-count{display:flex;gap:28px;margin-top:20px}
+.cl-count b{color:var(--li);display:block;font:800 40px/1 'Plus Jakarta Sans',sans-serif;}
+.cl-count span{font-size:13.5px;color:var(--mute)}
+.logos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.lg{background:#f7f6f3;aspect-ratio:2/1;display:grid;place-items:center;padding:6px;border-radius:14px;transition:transform .25s,box-shadow .25s}
+.lg:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(255,90,54,.55)}
+.lg img{width:100%;height:100%;object-fit:contain;filter:grayscale(1) contrast(1.15);opacity:.85;transition:filter .3s,opacity .3s,transform .3s}
+.lg:hover img{filter:none;opacity:1;transform:scale(1.05)}
+@media(hover:none){.lg img{filter:none;opacity:1}}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.pillars{display:grid;gap:14px}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-self:start}
+.svc .pill{padding:20px}
+.svc h3{font-size:19px}
+.facts{margin:26px 0 0;border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--mute);font-size:14px}
+.facts dd{margin:0;font-weight:500;font-size:15px}
+/* events */
+.ev{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.evc{background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.evc .im{aspect-ratio:16/10;background:#111;overflow:hidden;cursor:zoom-in}
+.evc .im img{width:100%;height:100%;object-fit:cover}
+.evc .im.logo{display:grid;place-items:center;background:linear-gradient(140deg,#fff6d6,#ffd84d);cursor:default}
+.evc .im.logo img{width:62%;height:auto;object-fit:contain}
+.evc .tx{padding:16px 18px 20px}
+.evc .ty{font-size:12.5px;font-weight:600;color:var(--or)}
+.evc h3{font-size:18px;margin:4px 0 6px}
+.evc p{margin:0;color:var(--mute);font-size:14px;line-height:1.5}
+/* reels */
+.reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
+.rl{background:#000;border-radius:24px;overflow:hidden;border:6px solid #1b1b1e;cursor:zoom-in;display:flex;flex-direction:column}
+.rl img{width:100%;aspect-ratio:420/757;object-fit:cover}
+.rl .cap{padding:12px 14px 14px;background:#1b1b1e;color:#fff}
+.rl .cap b{display:block;font:800 22px/1.1 'Plus Jakarta Sans',sans-serif}
+.rl .cap span{font-size:13px;opacity:.9}
+.infl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-radius:18px;overflow:hidden;margin-top:18px;border:1px solid var(--line)}
+.infl div{background:var(--card);padding:16px 18px}
+.infl b{color:var(--li);display:block;font:800 26px/1.1 'Plus Jakarta Sans',sans-serif;white-space:nowrap}
+.infl span{font-size:13px;color:var(--mute)}
+.sub2{font:800 22px/1.2 'Plus Jakarta Sans',sans-serif;margin:44px 0 0}
+
+.pill{background:var(--card);border-radius:20px;padding:22px 24px;border:1px solid var(--line);transition:border-color .25s,transform .25s}
+.pill:hover{border-color:rgba(255,90,54,.55);transform:translateY(-2px)}
+.pill h3{margin-bottom:6px}
+.pill p{margin:0;color:var(--mute)}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.skills span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+/* timeline */
+.tl{display:grid;gap:0;border-top:1px solid var(--line)}
+.job{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1.3fr);gap:12px 32px;padding:26px 0;border-bottom:1px solid var(--line)}
+.job .when{color:var(--mute);font-size:14px;white-space:nowrap}
+.job h3{font-size:24px}
+.job .co{color:var(--or);font-weight:600;margin-top:4px}
+.job ul{margin:0;padding-left:18px;color:var(--mute)}
+.job li{margin-bottom:4px}
+.job.now{background:linear-gradient(90deg,rgba(255,77,77,.12),transparent 70%);border-radius:16px;padding-inline:16px}
+.tag{display:inline-block;background:var(--grad);color:#fff;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
+/* case */
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.case+.case{margin-top:clamp(56px,7vw,96px)}
+.case .meta p{color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0}
+.kpis div{background:var(--card);border-radius:16px;padding:14px 16px}
+.kpis b{color:var(--li);display:block;font:800 26px/1.1 'Plus Jakarta Sans',sans-serif;white-space:nowrap}
+.kpis span{font-size:13px;color:var(--mute)}
+.kpis .hl{background:var(--grad);color:#fff}
+.kpis .hl b{color:#fff}
+.kpis .hl span{color:#ffe6ee}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.chips span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+.deck{position:relative}
+.track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:18px}
+.track::-webkit-scrollbar{display:none}
+.track figure{flex:0 0 100%;margin:0;scroll-snap-align:start}
+.track img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;background:var(--card);cursor:zoom-in}
+.dctl{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.dctl .n{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px;margin-right:auto}
+.rb{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.dark .rb{background:#1b1b1e;color:#fff}
+.rb:hover{border-color:var(--or);color:var(--or)}
+.thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:4px}
+.thumbs button{flex:0 0 96px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:none;opacity:.55}
+.thumbs button.on{border-color:var(--or);opacity:1}
+.thumbs img{aspect-ratio:16/9;object-fit:cover;width:100%}
+/* deck library */
+.dfil{display:flex;gap:8px;overflow-x:auto;margin-bottom:22px;padding-bottom:4px}
+.dfil button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:none;color:inherit;font:600 14.5px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.dfil button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.dl-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.dcard{all:unset;cursor:pointer;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .2s}
+.dcard:hover{transform:translateY(-4px)}
+.dcard:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.dcard .cv{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
+.dcard .cv img{width:100%;height:100%;object-fit:cover}
+.dcard .cnt{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.72);color:#fff;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px}
+.dcard .tx{padding:16px 18px 20px}
+.dcard .cl{color:var(--or);font-weight:600;font-size:13.5px}
+.dcard h3{font-size:19px;margin:4px 0 8px}
+.dcard p{margin:0;color:var(--mute);font-size:14.5px;line-height:1.5}
+.dv{position:fixed;inset:0;z-index:60;background:#0b0b0c;color:#fff;display:none;flex-direction:column}
+.dv.on{display:flex}
+.dv .top{display:flex;align-items:center;gap:12px;padding:12px max(3vw,14px);border-bottom:1px solid #26262a}
+.dv .top div{margin-right:auto}
+.dv .top b{display:block;font-size:16px}
+.dv .top span{font-size:13px;color:#a6a6ad}
+.dv .stage{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:14px max(2vw,10px);min-height:0}
+.dv .slide{width:min(100%,calc((100svh - 230px)*16/9));aspect-ratio:16/9;background-repeat:no-repeat;border-radius:8px;background-color:#1b1b1e}
+.dv .imgbox{height:100%;display:grid;place-items:center;min-height:0}
+.dv .rb{background:#1b1b1e;color:#fff;border-color:#333}
+.dv .th{display:flex;gap:8px;overflow-x:auto;padding:10px max(3vw,14px) 14px;border-top:1px solid #26262a}
+.dv .th button{flex:0 0 104px;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;cursor:pointer;background:none;opacity:.5}
+.dv .th button.on{border-color:var(--or);opacity:1}
+.dv .th .tb{display:block;aspect-ratio:16/9;width:100%;background-repeat:no-repeat}
+.dv .x{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font-size:22px;cursor:pointer}
+@media(max-width:900px){.dl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.dl-grid{grid-template-columns:minmax(0,1fr)}.dv .stage{grid-template-columns:minmax(0,1fr)}.dv .stage .rb{display:none}.dv .th button{flex-basis:76px}}
+/* reel */
+.reel{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.reel video{width:100%;border-radius:20px;aspect-ratio:16/9;background:#000}
+/* pages */
+.pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pg{background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.pg .shot{aspect-ratio:16/10;overflow:hidden;cursor:zoom-in}
+.pg .shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .4s}
+.pg:hover .shot img{transform:scale(1.04)}
+.pg .bd{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.pg .bd img{width:44px;height:44px;border-radius:50%;background:#fff;flex:none}
+.pg .bd b{display:block;font-size:15.5px;line-height:1.25}
+.pg .bd span{font-size:13px;color:var(--mute)}
+.pg .fol{margin-left:auto;text-align:right;font:800 20px/1 'Plus Jakarta Sans',sans-serif;white-space:nowrap}
+.pg .fol small{display:block;font:500 11.5px 'Plus Jakarta Sans',sans-serif;color:var(--mute);margin-top:3px}
+/* instagram */
+.ig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.igc{border-radius:22px;padding:22px;background:linear-gradient(150deg,#feda75 -20%,#fa7e1e 20%,#d62976 60%,#962fbf 100%);color:#fff;display:flex;flex-direction:column;gap:14px;text-decoration:none;min-height:210px}
+.igc img{width:64px;height:64px;border-radius:50%;background:#fff;border:3px solid #fff}
+.igc b{font-size:17px;overflow-wrap:anywhere}
+.igc span{font-size:13.5px;opacity:.9}
+.igc .f{margin-top:auto;font:800 28px/1 'Plus Jakarta Sans',sans-serif}
+.igc.add{background:none;border:2px dashed var(--line);color:var(--mute);justify-content:center;align-items:center;text-align:center}
+/* galleries */
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:22px;padding-bottom:4px}
+.tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:none;color:inherit;font:600 14.5px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.tabs button.on{background:var(--grad);border-color:transparent;color:#fff}
+.gal{display:grid;grid-template-columns:repeat(var(--gc,3),minmax(0,1fr));gap:14px}
+.gal img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;cursor:zoom-in;background:var(--card)}
+.gdesc{color:var(--mute);margin:-6px 0 18px;max-width:70ch}
+.strip{border-radius:20px;margin-bottom:28px;width:100%}
+/* quotes */
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.q{background:var(--card);border-radius:20px;padding:26px;display:flex;flex-direction:column}
+.q p{font-size:17.5px;line-height:1.5}
+.q p:before{content:"“";display:block;font:800 54px/0.7 'Plus Jakarta Sans',sans-serif;color:var(--or);margin-bottom:10px}
+.q cite{margin-top:auto;font-style:normal;font-weight:600;font-size:14.5px}
+/* contact */
+.contact{background:radial-gradient(120% 140% at 0% 0%,#ff7a3d 0%,#ff4d4d 40%,#ff2e7e 75%,#7a2cff 120%);color:#fff}
+.contact h2{font-size:clamp(46px,9vw,120px);line-height:.92}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:40px}
+.cgrid a,.cgrid div{background:rgba(0,0,0,.14);border-radius:18px;padding:18px 20px;text-decoration:none;display:block}
+.cgrid small{display:block;opacity:.85;font-size:13px}
+.cgrid b{font-size:17px;overflow-wrap:anywhere}
+footer{background:#08080b;color:#a6a6ad;font-size:14px;padding:22px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:16px}
+.lb.on{display:flex}
+.lb img{max-height:92vh;max-width:96vw;border-radius:8px;object-fit:contain}
+.lb button{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#111;font-size:22px;cursor:pointer}
+@media(max-width:1000px){.logos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1000px){.ev,.reels,.infl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.svc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.quotes{grid-template-columns:repeat(2,minmax(0,1fr))}.pages,.ig{grid-template-columns:repeat(2,minmax(0,1fr))}.about,.case,.reel{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.igc{min-height:0;flex-direction:row;align-items:center;padding:14px 16px;gap:12px}.igc img{width:48px;height:48px;flex:none}.igc .f{margin:0 0 0 auto;font-size:20px;white-space:nowrap}.igc .f.nf{display:none}.igc .f span{display:none}.svc{grid-template-columns:minmax(0,1fr)}.facts div{grid-template-columns:100px minmax(0,1fr)}.quotes{grid-template-columns:minmax(0,1fr)}.pages,.ig,.gal{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){nav .links{display:none}.logos{grid-template-columns:repeat(3,minmax(0,1fr))}.lg{padding:4px}}
+@media print{body:after{display:none!important}nav,.lb,.dv,.dctl,.thumbs,.tabs,.dfil,.hero:before{display:none!important}
+.band,.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.case,.evc,.dcard,.pg,.rl,.q,.job,.igc,.lg,.pill,.kpis div,.infl,.stats,.reel,.gal img{break-inside:avoid}
+.head{break-after:avoid}
+.track{overflow:hidden}
+.dcard:hover,.lg:hover img{transform:none}
+.lg img{filter:none!important;opacity:1!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav id="nav"><a class="logo" href="#top">Talha<span class="or">.</span></a>
+  <div class="links"><a href="#clients">Clients</a><a href="#experience">Experience</a><a href="#work">Case studies</a><a href="#events">Events</a><a href="#decks">Decks</a><a href="#reel">Highlights</a><a href="#pages">Pages</a><a href="#instagram">Instagram</a><a href="#gallery">Work</a><a href="#contact">Contact</a></div>
+  <a class="btn fill" href="#contact" style="min-height:40px;padding:0 16px">Hire me</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="in wrap">
+    <div class="grid">
+      <div>
+        <div class="pills"><div class="role"><i></i>Account Manager at Switch Studios</div><div class="avail"><i></i>Open to new roles</div></div>
+        <h1>Muhammad<br>Talha<span>.</span></h1>
+        <p class="sub">I run client accounts, social media, Meta and Google ads, events and campaign decks for some of Karachi's biggest healthcare, real estate and corporate brands.</p>
+        <div class="ctas"><a class="btn fill" href="#work">See case studies</a><a class="btn" href="https://claude.ai/artifact/UjiDnoZrVNBRhyfCqVkZoS">View CV</a><a class="btn" href="#contact">Get in touch</a></div>
+      </div>
+      <div class="reelcard"><video autoplay muted loop playsinline poster="img/showreel-poster.jpg" aria-label="Selected work reel"><source src="showreel.mp4" type="video/mp4"></video><span>Selected work reel</span></div>
+    </div>
+    <div class="stats">
+      <div><b>4+ yrs</b><span>Social media and client servicing</span></div>
+      <div><b>18+</b><span>Brands handled</span></div>
+      <div><b>37M+</b><span>Meta impressions, The Palms launch</span></div>
+      <div><b>5,253</b><span>Leads at PKR 212 each, The Palms</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="clients">
+  <div class="wrap">
+    <div class="head"><h2>Brands I've<br>worked with</h2><div><p>Healthcare, real estate, finance, FMCG, logistics and fashion, across Pakistan, the UAE and the USA.</p>
+      <div class="cl-count"><div><b>18+</b><span>Brands</span></div><div><b>6</b><span>Industries</span></div><div><b>3</b><span>Countries</span></div></div></div>
+    </div>
+    <div class="logos" id="logos"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" id="about">
+  <div class="wrap about">
+    <div>
+      <h2>Account manager who<br><span class="or">does the work.</span></h2>
+      <p class="lead" style="margin-top:22px">I'm Talha, Account Manager at Switch Studios with 4+ years in social media, paid media and client servicing. I don't just pass briefs along: I plan the strategy, run the Meta and Google ads, write the calendars, build the decks, manage influencers, PR and events, and report the results back to the client.</p>
+      <dl class="facts">
+        <div><dt>Current role</dt><dd>Account Manager, Switch Studios</dd></div>
+        <div><dt>Experience</dt><dd>4+ years, agency side</dd></div>
+        <div><dt>Industries</dt><dd>Healthcare, real estate, finance, FMCG, logistics, fashion</dd></div>
+        <div><dt>Platforms</dt><dd>Instagram, Facebook, LinkedIn, YouTube, TikTok</dd></div>
+        <div><dt>Tools</dt><dd>Meta Ads Manager, Google Ads, Meta Business Suite, Photoshop, Illustrator, Canva</dd></div>
+        <div><dt>Open to</dt><dd>Account management, social media and digital marketing roles, Karachi or remote</dd></div>
+      </dl>
+    </div>
+    <div class="svc">
+      <div class="pill"><h3>Account management</h3><p>Own the client relationship, scope, timelines and monthly reporting across 15+ brands.</p></div>
+      <div class="pill"><h3>Paid media</h3><p>Plan, run and optimise Meta and Google Display campaigns for leads, WhatsApp, calls and reach.</p></div>
+      <div class="pill"><h3>Social media</h3><p>Strategy and calendars for Instagram, Facebook, LinkedIn, YouTube and TikTok.</p></div>
+      <div class="pill"><h3>Influencers &amp; PR</h3><p>Creator outreach, PR placements and TV coverage, tracked creator by creator.</p></div>
+      <div class="pill"><h3>Events &amp; launches</h3><p>Brand launches, open houses, award nights and on-ground activations.</p></div>
+      <div class="pill"><h3>Decks &amp; reporting</h3><p>Strategy decks, pitch proposals, campaign directions and post-campaign reports.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="experience">
+  <div class="wrap">
+    <div class="head"><h2>Experience</h2><p>From content writer to account manager in four years.</p></div>
+    <div class="tl" id="jobs"></div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="head"><h2>Case studies</h2><p>Full campaign decks. Swipe through, tap a slide to enlarge.</p></div>
+    <div id="cases"></div>
+  </div>
+</section>
+
+<section class="band dark" id="events">
+  <div class="wrap">
+    <div class="head"><h2>Events &amp; launches</h2><p>Launches, open houses, award nights and on-ground activations I've planned and run for my clients.</p></div>
+    <div class="ev" id="ev"></div>
+  </div>
+</section>
+
+<section class="band" id="decks">
+  <div class="wrap">
+    <div class="head"><h2>Deck library</h2><p>Strategy decks, proposals, campaign directions and collateral from my accounts at Switch Studios. Open any deck to page through it.</p></div>
+    <div class="dfil" id="dfil"></div>
+    <div class="dl-grid" id="dlib"></div>
+  </div>
+</section>
+
+<section class="band dark" id="reel">
+  <div class="wrap reel">
+    <video controls playsinline preload="metadata" poster="img/showreel-poster.jpg"><source src="showreel.mp4" type="video/mp4"></video>
+    <div>
+      <h2>Selected Work<br><span class="or">&amp; Highlights</span></h2>
+      <p class="lead" style="margin-top:18px;color:#a6a6ad">A curated showcase of campaigns, creative executions and digital experiences delivered for brands including Unilever, Silk Arena, Tabba Heart Institute, Arif Habib and more.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pages">
+  <div class="wrap">
+    <div class="head"><h2>Facebook pages<br>I manage</h2><p>Live pages I run day to day: content, community, ads and reporting.</p></div>
+    <div class="pages" id="fb"></div>
+  </div>
+</section>
+
+<section class="band" id="instagram" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Instagram</h2><p>Instagram accounts I run for the same brands: content, community, creator collaborations and ads.</p></div>
+    <div class="ig" id="ig"></div>
+    <h3 class="sub2">Reels and creator collaborations</h3>
+    <div class="reels" id="reels"></div>
+    <div class="infl"><div><b>22</b><span>Creators on The Palms launch</span></div><div><b>1.16M</b><span>Creator video views</span></div><div><b>11,742</b><span>Likes on creator content</span></div><div><b>7</b><span>TV news channels covered the launch</span></div></div>
+  </div>
+</section>
+
+<section class="band dark" id="gallery">
+  <div class="wrap">
+    <div class="head"><h2>More work</h2><p>Ads results, influencer campaigns, content and pages across niches.</p></div>
+    <img class="strip" src="img/featured-strip.jpg" alt="Selected work for AHDRML, Silk Arena, Unilever, Tabba Heart and AGP" loading="lazy">
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <p class="gdesc" id="gdesc"></p>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>What people say</h2><p>From managers, clients and teammates.</p></div>
+    <div class="quotes" id="quotes"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>Let's work<br>together.</h2>
+    <p class="lead" style="color:#fff;margin-top:20px">Open to account management, social media and digital marketing roles in Karachi or remote.</p>
+    <div class="cgrid">
+      <a href="mailto:talhaarif990@gmail.com"><small>Email</small><b>talhaarif990@gmail.com</b></a>
+      <a href="https://wa.me/923366870338"><small>Phone / WhatsApp</small><b>+92 336 6870338</b></a>
+      <a href="https://www.linkedin.com/in/muhammadtalha990/"><small>LinkedIn</small><b>in/muhammadtalha990</b></a>
+      <a href="https://claude.ai/artifact/UjiDnoZrVNBRhyfCqVkZoS"><small>Resume</small><b>View my CV →</b></a>
+    </div>
+  </div>
+</section>
+<footer><span>© 2026 Muhammad Talha</span><span>Account Manager, Switch Studios</span></footer>
+
+<div class="dv" id="dv" role="dialog" aria-modal="true" aria-label="Deck viewer">
+  <div class="top"><div><b id="dvt"></b><span id="dvn"></span></div><button class="x" id="dvx" aria-label="Close deck">×</button></div>
+  <div class="stage"><button class="rb" id="dvp" aria-label="Previous slide">←</button><div class="imgbox"><div id="dvi" class="slide" role="img"></div></div><button class="rb" id="dvnx" aria-label="Next slide">→</button></div>
+  <div class="th" id="dvth"></div>
+</div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image preview"><img id="lbimg" alt=""><button id="lbx" aria-label="Close">×</button></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const clients=[['tabba-heart','Tabba Heart Institute'],['unilever','Unilever'],['arif-habib','Arif Habib Limited'],['ahdrml','Arif Habib Dolmen REIT'],['agp','AGP Limited'],['cdc','Central Depository Company'],['hrsg','HRSG'],['propertyshare','PropertyShare'],['silk-gardens','Silk Gardens'],['the-palms','The Palms at Silk Gardens'],['silk-arena','Silk Arena'],['ikma','IKMA Logistics'],['workfuel','WorkFuel'],['ics','ICS Logistics'],['trew','Trew Insights'],['pak-ghiza','Pak Ghiza'],['maj','MAJ Jewellers'],['mahyra','Mahyra']];
+$('#logos').innerHTML=clients.map(([k,n])=>`<div class="lg"><img src="img/clients/${k}.png" alt="${esc(n)}" title="${esc(n)}" loading="lazy"></div>`).join('');
+
+const jobs=[
+ {when:'Mar 2025 – Present',t:'Account Manager',co:'Switch Studios',now:1,pts:[
+  'Promoted from Associate Manager, Client Services & Social Media. I own each account end to end: strategy, content, ads, decks, reporting and the client relationship',
+  'Accounts: Tabba Heart Institute, Tabba Pharmacy, Arif Habib Ltd, Arif Habib Dolmen REIT (PropertyShare, Silk Gardens, The Palms, Silk Arena), AGP, HRSG and Trew Insights, CDC, Unilever, Naya Nazimabad and EBM',
+  'Plan and run Meta and Google Display ads myself. The Palms launch: 37.1M Meta impressions, 12.7M reach and 5,253 leads at PKR 212 per lead',
+  'Run always-on Silk Gardens lead, WhatsApp and call campaigns: 1,800+ form leads and about 2,000 WhatsApp conversations in the ads shown below',
+  'Tabba Heart Pharmacy, Cardiac Surgery and Electrophysiology campaigns (Jan–Apr 2026): 15M+ impressions, 8.3M+ people reached, +45% website visits, 48% over committed deliverables',
+  'Lead integrated campaigns (World Heart Day 2025 and 2026, NCDR) across Meta, radio, PR, influencers, OOH, hospital branding and screening camps',
+  'Build the decks: strategy decks, pitch proposals, campaign directions, post-campaign reports and annual performance reports',
+  'Plan and run events: Trew Insights launch, Silk Arena launch, The Palms at Silk Gardens launch, Arif Habib Dolmen REIT open house and sales awards',
+  'Handle Instagram, Facebook, LinkedIn and YouTube for my accounts; write monthly content calendars and creative briefs, and coordinate design, video, PR, influencer and radio partners']},
+ {when:'Oct 2024 – Mar 2025',t:'Senior Social Media & PR Executive',co:'BBPR',pts:['Planned and managed Meta campaigns for lead generation and awareness','Led influencer outreach and collaborations','Optimised paid and organic performance']},
+ {when:'Aug 2024 – Oct 2024',t:'Senior Social Media Marketing Executive',co:'Carpe Diem',pts:['Ran Facebook and Instagram lead-gen and awareness campaigns','Improved results through audience targeting and creative testing']},
+ {when:'May 2024 – Aug 2024',t:'Social Media Executive (part-time)',co:'The Projotex Technologies',pts:['Executed content strategies that grew visibility and engagement']},
+ {when:'Feb 2022 – Jul 2024',t:'Senior Social Media Executive & Content Writer',co:'RGS Digitals',pts:['Managed social platforms and content for brands in Pakistan, the UAE and the USA','Built monthly calendars, wrote copy, prepared performance reports']},
+ {when:'2020 – 2025',t:'BBA, Marketing',co:'Iqra University',pts:['Final CGPA 3.05']}
+];
+$('#jobs').innerHTML=jobs.map(j=>`<div class="job${j.now?' now':''}"><div class="when">${esc(j.when)}</div><div><h3>${esc(j.t)}${j.now?'<span class="tag">Current</span>':''}</h3><div class="co">${esc(j.co)}</div></div><ul>${j.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`).join('');
+
+const thS=[1,2,3,5,7,9,11,13,14,16,18,19,38,39,41,56,59,60,61,65,69,70];
+const cases=[
+ {id:'tabba',t:'Tabba Heart Institute',s:'World Heart Day 2025',d:'An integrated awareness campaign built around a flagship cycle ride, with free screening camps, hospital and bus branding, PR articles, radio, influencer meet-and-greets, Meta groups and a Meta ad campaign.',chips:['Meta Ads','PR','Radio','Influencers','On-ground','Branding'],
+  k:[['6.48M','Meta impressions, 174% of committed',1],['3.72M','Meta reach delivered'],['1.52M','PR article views'],['495.9K','Influencer video reach'],['2,000+','People screened at free camps'],['893','Free radio spots, 160% of paid']],
+  slides:thS.map(n=>`img/th/s${n}.jpg`)},
+ {id:'palms',t:'The Palms at Silk Gardens',s:'Launch campaign, May to October 2026',d:'A two-phase launch for The Palms: pre-launch awareness on Meta to build a wide audience, then a conversion push with Meta and Google Display lead campaigns. I planned, ran and optimised the paid media and reported it to the client.',chips:['Meta Ads','Google Display','Lead generation','Influencers','PR','TV coverage'],
+  k:[['37.1M','Meta impressions',1],['12.7M','Meta reach'],['5,253','Leads, 12 Jun to 31 Oct'],['PKR 212','Cost per lead'],['0.53% → 1.12%','Meta CTR, pre-launch to launch'],['2.76%','CTR on Google Display lead ads']],
+  slides:Array.from({length:16},(_,i)=>`img/decks/palmsc/s-${String(i+1).padStart(2,'0')}.jpg`)},
+ {id:'ps',t:'PropertyShare',s:'"Your First Property Awaits" launch',d:'Launch campaign for PropertyShare, managed by Arif Habib Dolmen REIT Management, making fractional property ownership simple. Key visuals rolled out across social, display, OOH billboards, bus shelters, YouTube and print.',chips:['Campaign concept','Social','OOH','Display','Print','YouTube'],
+  k:[['3','Key visual routes',1],['6','Media formats rolled out']],
+  slides:Array.from({length:26},(_,i)=>`img/ps/s-${String(i+1).padStart(2,'0')}.jpg`)}
+];
+$('#cases').innerHTML=cases.map(c=>`<article class="case" id="case-${c.id}">
+ <div class="meta"><h3 style="font-size:clamp(28px,3vw,38px)">${esc(c.t)}</h3><div class="or" style="font-weight:600;margin:6px 0 14px">${esc(c.s)}</div><p>${esc(c.d)}</p>
+ <div class="chips">${c.chips.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+ <div class="kpis">${c.k.map(([v,l,h])=>`<div class="${h?'hl':''}"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div></div>
+ <div class="deck"><div class="track" tabindex="0" aria-label="${esc(c.t)} slides">${c.slides.map((s,i)=>`<figure><img src="${s}" alt="${esc(c.t)} slide ${i+1}" loading="${i<2?'eager':'lazy'}"></figure>`).join('')}</div>
+ <div class="dctl"><span class="n">1 / ${c.slides.length}</span><button class="rb prev" aria-label="Previous slide">←</button><button class="rb next" aria-label="Next slide">→</button></div>
+ <div class="thumbs">${c.slides.map((s,i)=>`<button class="${i?'':'on'}" data-i="${i}" aria-label="Slide ${i+1}"><img src="${s}" alt="" loading="lazy"></button>`).join('')}</div></div>
+</article>`).join('');
+
+document.querySelectorAll('.deck').forEach(dk=>{
+ const tr=dk.querySelector('.track'),n=dk.querySelector('.n'),th=[...dk.querySelectorAll('.thumbs button')],tot=th.length;
+ const cur=()=>Math.round(tr.scrollLeft/(tr.clientWidth+12));
+ const go=i=>{i=Math.max(0,Math.min(tot-1,i));tr.scrollTo({left:i*(tr.clientWidth+12),behavior:'smooth'})};
+ dk.querySelector('.prev').onclick=()=>go(cur()-1);
+ dk.querySelector('.next').onclick=()=>go(cur()+1);
+ th.forEach(b=>b.onclick=()=>go(+b.dataset.i));
+ tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});
+ let t;tr.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const i=cur();n.textContent=`${i+1} / ${tot}`;th.forEach((b,j)=>b.classList.toggle('on',j===i));th[i]&&th[i].scrollIntoView({block:'nearest',inline:'nearest'})},80)});
+});
+
+const fb=[['tabba-heart','Tabba Heart Institute','Hospital','129K'],['umh','Usman Memorial Hospital','Hospital','42K'],['hrsg','HRSG','Business consultant','26K'],['ahdrml','Arif Habib Dolmen REIT','REIT management','14K'],['silk-gardens','Silk Gardens','Real estate','11K'],['silk-arena','Silk Arena','Sports & leisure','10K'],['propertyshare','PropertyShare','Property','987'],['pak-ghiza','Pak Ghiza','Food ingredients','759'],['mahyra','Mahyra','Clothing brand','143']];
+$('#fb').innerHTML=fb.map(([k,n,c,f])=>`<div class="pg"><div class="shot"><img src="img/fb/${k}.jpg" alt="${esc(n)} Facebook page" loading="lazy"></div><div class="bd"><img src="img/logos/${k}.png" alt=""><div><b>${esc(n)}</b><span>${esc(c)}</span></div><div class="fol">${esc(f)}<small>followers</small></div></div></div>`).join('');
+
+const ig=[['tabba-heart','tabbaheartinstitute','Tabba Heart Institute','9.7K'],['umh','usmanmemorialhospital','Usman Memorial Hospital',''],['hrsg','hrsgonline','HRSG',''],['ahdrml','arifhabibdolmenreit','Arif Habib Dolmen REIT','3.6K'],['silk-gardens','thesilkgardensofficial','Silk Gardens',''],['propertyshare','propertyshareofficial','PropertyShare',''],['silk-arena','','Silk Arena',''],['pak-ghiza','','Pak Ghiza',''],['mahyra','','Mahyra','']];
+$('#ig').innerHTML=ig.map(([k,h,n,f])=>{const tag=h?'a':'div';return `<${tag} class="igc"${h?` href="https://instagram.com/${esc(h)}"`:''}><img src="img/logos/${k}.png" alt=""><div><b>${esc(n)}</b><br><span>${h?'@'+esc(h):'Instagram'}</span></div><div class="f${f?'':' nf'}">${f?esc(f)+' <span style="font-weight:500;font-size:13px">followers</span>':(h?'<span style="font-weight:600;font-size:14px">View profile →</span>':'<span style="font-weight:600;font-size:14px">Content, community &amp; ads</span>')}</div></${tag}>`}).join('');
+const reels=[['ps-irfan','1.1M views','PropertyShare × Irfan Junejo · 7,995 likes · 1,113 shares'],['palms-sana','3,757 likes','The Palms × Sana Faysal · 121 saves'],['palms-faysal','1,624 likes','The Palms × Faysal Quraishi · 146 shares'],['palms-osamah','114 shares','The Palms × Osamah Nasir, shot at Silk Arena']];
+$('#reels').innerHTML=reels.map(([k,b,c])=>`<div class="rl"><img src="img/reels/${k}.jpg" alt="${esc(c)}" loading="lazy"><div class="cap"><b>${esc(b)}</b><span>${esc(c)}</span></div></div>`).join('');
+
+const gal={
+ 'Ads results':{d:'Ads I run myself. Silk Gardens on Meta (Aug–Nov 2026): 1,800+ form leads at about PKR 204 each, about 2,000 WhatsApp conversations at about PKR 120 each, 90 calls and 5.3M impressions across the ads shown. Plus earlier Meta and Google results.',p:['ads-sg1','ads-sg2',18,19,20,21]},
+ 'Influencer & PR':{d:'Influencer collaborations for Silk Arena, Tabba Heart World Heart Day, Fresh Street and food brands.',p:[26,27,28,29,30,31]},
+ 'Campaigns':{d:'Tabba Pharmacy launch, World Heart Day 2025 and PR deliverables.',p:[33,34,35]},
+ 'Content':{d:'Blogs, articles and newsletters written for brand websites and email.',p:[23,24]},
+ 'More niches':{d:'Pages managed in food, real estate, automotive, beauty and crypto.',p:[6,12,13,14,15,16]}
+};
+const keys=Object.keys(gal);
+$('#tabs').innerHTML=keys.map((k,i)=>`<button role="tab" class="${i?'':'on'}" data-k="${esc(k)}">${esc(k)}</button>`).join('');
+const showGal=k=>{$('#gdesc').textContent=gal[k].d;$('#gal').style.setProperty('--gc',gal[k].p.length%3?2:3);$('#gal').innerHTML=gal[k].p.map(p=>`<img src="img/pf/${typeof p==='number'?'p'+p:p}.jpg" alt="${esc(k)} work sample" loading="lazy">`).join('');document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===k))};
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>showGal(b.dataset.k));
+showGal(keys[0]);
+
+const quotes=[['Any employer would be lucky to have Talha in their team. Strongly recommended.','Fahad Malik'],['Fresh ideas, strong results and unmatched dedication. That\'s Talha.','Jasiya, Game Storm Studios'],['If you want an exceptional team player, team manager and an all-star marketer with a passion for social media, Talha should be your pick.','Dawar Hasnain'],['Working with Talha has been a great experience. His creative approach, understanding of brand requirements and commitment to delivering quality work make him a valuable marketing professional.','Tooba, Client'],['Talha brings creativity, professionalism and a clear understanding of digital marketing to every project. His ability to turn ideas into impactful campaigns truly stands out.','Fatima, Client'],['I highly recommend Talha to anyone looking for a talented, dedicated marketing professional with a real passion for digital marketing and content.','Ali Ahmed']];
+$('#quotes').innerHTML=quotes.map(([q,a])=>`<div class="q"><p>${esc(q)}</p><cite>${esc(a)}</cite></div>`).join('');
+
+
+const evs=[
+ ['trew','Launch event','Trew Insights launch','Launch of Trew Insights, HRSG\'s talent insights platform, with HRSG leadership on stage.'],
+ ['silk-arena','Launch event','Silk Arena launch','Opening of Karachi\'s new padel, futsal and cricket destination at Silk Gardens, with creators on court and launch-day content.'],
+ ['palms','Project launch','The Palms at Silk Gardens launch','Launch backed by 22 creators (1.16M views), 5 PR placements in 7 days and coverage on 7 TV news channels.'],
+ ['logo:ahdrml','Open house','Arif Habib Dolmen REIT open house','Planned and ran the open house for Arif Habib Dolmen REIT Management, from invites to on-ground execution.'],
+ ['logo:ahdrml','Awards night','Arif Habib Dolmen REIT sales awards','Organised the sales awards to recognise the sales team, including branding and event coverage.'],
+ ['whd-2025','Community event','World Heart Day Cycle Ride 2025','Tabba Heart Institute\'s flagship cycle ride, backed by radio, PR, influencers and Meta ads.'],
+ ['whd-2026','Community event','Ride for Every Heart 2026','World Heart Day 2026 cycling ride across Karachi, with screening camps and media coverage.'],
+ ['health-asia','Exhibition','Health Asia 2025','Tabba Heart Institute\'s stall and presence at Health Asia and the Future Hospitals & Healthcare Conference.']
+];
+$('#ev').innerHTML=evs.map(([im,ty,t,d])=>{const lg=im.startsWith('logo:');return `<div class="evc"><div class="im${lg?' logo':''}"><img src="${lg?'img/clients/'+im.slice(5)+'.png':'img/events/'+im+'.jpg'}" alt="${esc(t)}" loading="lazy"></div><div class="tx"><div class="ty">${esc(ty)}</div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></div>`}).join('');
+
+const decks=[
+ {k:'whd',n:21,c:'Tabba Heart Institute',cat:'Healthcare',t:'World Heart Day 2025 creative campaign',d:'"Know your heart risk" key visuals rolled out on billboards, streetpoles, standees, social and merchandise.',cv:2},
+ {k:'ncdr',n:31,c:'Tabba Heart Institute',cat:'Healthcare',t:'NCDR recognition campaign directions',d:'Six consecutive years of NCDR Chest Pain-MI recognition: objectives, audiences, social, in-hospital and outreach branding, PR.',cv:8},
+ {k:'whdr',n:36,c:'Tabba Heart Institute',cat:'Healthcare',t:'World Heart Day 2026 performance report',d:'Post-campaign report: objectives, Meta and Google Analytics results, radio, cycling ride, media coverage, OOH, DVC series and screening camps.',cv:1},
+ {k:'thi',n:49,c:'Tabba Heart Institute',cat:'Healthcare',t:'Pharmacy, Cardiac Surgery & EP campaigns review',d:'Jan–Apr 2026: 15M+ digital impressions, 8.3M+ people reached, +45% website visits and 48% over committed deliverables.',cv:1},
+ {k:'apr',n:38,c:'Tabba Heart Institute',cat:'Healthcare',t:'Annual performance report FY2025–26',d:'Marketing & Outreach annual report: 39+ integrated campaigns, 2,223+ people screened, six strategic pillars and FY2026–27 priorities.',cv:1},
+ {k:'palms',n:82,c:'The Palms at Silk Gardens',cat:'Real estate',t:'Complete brand collateral',d:'Project folder, brochures, trifold, payment plans, standees, campaign KVs, digital media, billboards and merchandise.',cv:7},
+ {k:'nn',n:22,c:'Naya Nazimabad',cat:'Real estate',t:'Brand & digital strategy',d:'Audit of the brand\'s digital presence, perception gaps, a unified campaign framework and quick wins.',cv:1},
+ {k:'hrsgp',n:36,c:'HRSG',cat:'Corporate',t:'Social media proposal',d:'Understanding the group, diagnosing its fragmented digital portfolio, brand architecture and an ongoing operations plan.',cv:1},
+ {k:'arch',n:33,c:'HRSG',cat:'Corporate',t:'Brand archetype & visual direction',d:'Sage, Caregiver, Hero and Citizen archetype mix, visual system and campaign mock-ups across touchpoints.',cv:14},
+ {k:'cdc',n:24,c:'Central Depository Company',cat:'Corporate',t:'Presentation design directions',d:'Four design routes for CDC\'s corporate presentation, each shown in a real boardroom setting.',cv:1},
+ {k:'ashna',n:77,c:'Ashna Ansari',cat:'Fashion',t:'Fashion photography portfolio',d:'An editorial portfolio deck for a fashion photographer: shoots for Bano ki Gali, Natah, Luxe by Maira, Nakoosh, Studio Sanz and more.',cv:1},
+ {k:'ebm',n:18,c:'EBM',cat:'Events',t:'Annual Conference 2026: Mission 2030',d:'"Flight to $1B" conference identity: registration desks, stage, media wall, entry tunnel and hall branding.',cv:1}
+];
+const sp=(d,i)=>{const g=Math.floor((i-1)/10),c=Math.min(10,d.n-g*10),o=(i-1)%10;return{u:`img/lib/${d.k}/g-${g+1}.jpg`,sz:`100% ${c*100}%`,ps:`0 ${c>1?o/(c-1)*100:0}%`}};
+const paint=(el,d,i)=>{const x=sp(d,i);el.style.backgroundImage=`url("${x.u}")`;el.style.backgroundSize=x.sz;el.style.backgroundPosition=x.ps};
+const cats=['All',...new Set(decks.map(d=>d.cat))];
+$('#dfil').innerHTML=cats.map((c,i)=>`<button class="${i?'':'on'}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+const drawLib=c=>{$('#dlib').innerHTML=decks.filter(d=>c==='All'||d.cat===c).map(d=>`<button class="dcard" data-k="${d.k}"><div class="cv"><img src="img/lib/${d.k}/cover.jpg" alt="" loading="lazy"><span class="cnt">${d.n} slides</span></div><div class="tx"><div class="cl">${esc(d.c)}</div><h3>${esc(d.t)}</h3><p>${esc(d.d)}</p></div></button>`).join('');document.querySelectorAll('#dfil button').forEach(b=>b.classList.toggle('on',b.dataset.c===c))};
+document.querySelectorAll('#dfil button').forEach(b=>b.onclick=()=>drawLib(b.dataset.c));
+drawLib('All');
+const dv=$('#dv');let cd=null,ci=1;
+const show=i=>{ci=Math.max(1,Math.min(cd.n,i));paint($('#dvi'),cd,ci);$('#dvi').setAttribute('aria-label',`${cd.t}, slide ${ci}`);$('#dvn').textContent=`${cd.c} · slide ${ci} of ${cd.n}`;document.querySelectorAll('#dvth button').forEach((b,j)=>{b.classList.toggle('on',j+1===ci);if(j+1===ci)b.scrollIntoView({block:'nearest',inline:'nearest'})});if(ci<cd.n){const pre=new Image();pre.src=sp(cd,ci+1).u}};
+const openDeck=k=>{cd=decks.find(d=>d.k===k);$('#dvt').textContent=cd.t;$('#dvth').innerHTML=Array.from({length:cd.n},(_,j)=>`<button data-i="${j+1}" aria-label="Slide ${j+1}"><span class="tb"></span></button>`).join('');document.querySelectorAll('#dvth .tb').forEach((t,j)=>paint(t,cd,j+1));document.querySelectorAll('#dvth button').forEach(b=>b.onclick=()=>show(+b.dataset.i));dv.classList.add('on');document.body.style.overflow='hidden';show(1)};
+const closeDeck=()=>{dv.classList.remove('on');document.body.style.overflow=''};
+$('#dlib').addEventListener('click',e=>{const c=e.target.closest('.dcard');if(c)openDeck(c.dataset.k)});
+$('#dvx').onclick=closeDeck;$('#dvp').onclick=()=>show(ci-1);$('#dvnx').onclick=()=>show(ci+1);
+let tx=null;$('#dvi').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});$('#dvi').addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)show(ci+(dx<0?1:-1));tx=null});
+document.addEventListener('keydown',e=>{if(!dv.classList.contains('on'))return;if(e.key==='ArrowRight')show(ci+1);if(e.key==='ArrowLeft')show(ci-1);if(e.key==='Escape')closeDeck()});
+
+const lb=$('#lb'),lbi=$('#lbimg');
+document.addEventListener('click',e=>{const im=e.target.closest('.track img,.gal img,.pg .shot img,.strip,.evc .im:not(.logo) img,.rl img');if(im){lbi.src=im.src;lbi.alt=im.alt;lb.classList.add('on')}});
+const close=()=>lb.classList.remove('on');
+$('#lbx').onclick=close;lb.addEventListener('click',e=>{if(e.target===lb)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+const nav=$('#nav');const onS=()=>nav.classList.toggle('solid',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
+
+
+}
+</script>
+</body>
+</html>
