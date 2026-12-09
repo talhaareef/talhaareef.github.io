@@ -898,5 +898,21 @@ if(FINE&&!RM){
 
 }
 </script>
+<script>
+/* Google Analytics: CV and contact click tracking */
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');
+  if(!a||typeof gtag!=='function')return;
+  var h=a.getAttribute('href')||'';
+  var where=a.closest('header')?'hero':(a.closest('#contact')?'contact_section':'other');
+  if(/Muhammad_Talha_CV\.pdf/i.test(h)){gtag('event','cv_click',{link_location:where});return;}
+  var m=null;
+  if(/^mailto:/i.test(h))m='email';
+  else if(/wa\.me|whatsapp/i.test(h))m='whatsapp';
+  else if(/^tel:/i.test(h))m='phone';
+  else if(/linkedin\.com\/in\/muhammadtalha990/i.test(h))m='linkedin';
+  if(m)gtag('event','contact_click',{method:m,link_location:where});
+},true);
+</script>
 </body>
 </html>
